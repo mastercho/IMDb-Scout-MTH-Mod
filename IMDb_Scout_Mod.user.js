@@ -1,7 +1,7 @@
 ﻿// ==UserScript==
 //
 // @name         IMDb Scout MTH Mod
-// @version      25.7.2
+// @version      25.9.0
 // @namespace    https://github.com/mastercho/IMDb-Scout-MTH-Mod
 // @description  Auto search for movie/series on torrent, usenet, ddl, subtitles, streaming, predb and other sites. Adds links to IMDb pages from hundreds various sites. Adds movies/series to Radarr/Sonarr. Adds external ratings from Metacritic, Rotten Tomatoes, Letterboxd, Douban, Allocine, MyAnimeList, AniList. Media Server indicators for Plex, Jellyfin, Emby. Dark theme/style for Reference View. Adds/Removes to/from Trakt's watchlist. Removes ads.
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAD/AAAcAAA1AABEAABVAAC3AADnAAD2AACFAAClAABlAAB3AADHAACVAADYAABCnXhrAAAD10lEQVRIx73TV4xMURgH8H/OnRmZWe3T7h2sOWaNXu7oJRg9UccuHgTRBatMtAgSg+gJu9q+kFmihcQoD8qLTkK0CIkoy0YJITsRD0rCKTHFrnkSv5e5c88/53znO+fiPwvsvrN038cPNqrG9pJmHkRVnPcpaTlHJY60cfPSpsrzl1LKihrmLvxhCM2i3OHvDx0d+H7e3F6JBv5iZMiJfhFTfPYDMHrMImpwimWWUdSgDQkbno7fFpUPVgh+pHFbZR4SovSctDCM9Hac9IKd9rO8EevtBCkXgY5IMmgquwypP7qqfcp/Tp4KLONDVsWh3RSBB2rnZfit69ocUdqLn2prrRZYM0Jg4JibamKsqe7gfEh5GOAfeYJjVHIPZvil97rcXkMog30byWRwXYRWoxHbzNFHJJpAarO8NdEBBsdCaP3WMJltTmQd4zlnekTq9Z5dgACwAlrpK4BxdV5mvLuspRgMSHbCIFF0iS8MZ5S8oYBYKY7rByC4dDM9uSIUmPOIwxgQBoYeF93auP4qFyPbIVXziWeGTH1EFM57kJo2hqQju6BwIyRf6RmCjdT4JOdiwNgiH/PPD3qoqlsNaXRd+fKtFfECxlZVNVF9SOsgTZEr2TUjJJbyeNX1IZrKIbyGlBABfpQPv2UDrly13LkJXDVhpQ5MhtGwcyF4HKjlU4E8xwB0AvDjd6AGmevZ87EcQRHgcO52e9uNsYELOrAa/Yh81YlmYLQJ5HWyq0+kzQ/DQKEusg6CRI27ryy8nReRS0wsoetkmRwogHSprliCckfEjXG9yAQc74J0WB99vu6DF3i3pMucsXM6tpBbxd2mVJAwXwGogNRBvGRA4jtHKTXkAIwLGCR/mT4Lh75oneQXXP9sAYfGRDCsnw7pX/jRZkU3M44kjw2l5zRIzb4CbZ8dULdL6wbNPZOpK0B6gN1UR1mdoxAaL/GrWiLPL3SEwW9YMTU/d64BtLahAVyucWhj9Mm8ign9IfQaBtd2/GbvCAEBpG5eMcrj2I0ktpKLeaqXQ3Pst42KGIshpdTmQLAeTgFGJ2wvh+tayMOR0n1RZ8B9z13vnOPBnsBq4E1ffgZpPFZHWVpO2cvhjYpOcbBd5TlhpDu5zq9mHGZcVi0y+VFkcFkDdyKJfTt99wEyHSEzDM90KH0nexpwZHJHKYYhjzlwGe0pP/IKfxociaEb7YDbi6KGJY1R2cR76E6NAtXqY4pPH3plLcl8LD7V+cOLUbUWRFZRPTAbVZO3mxK18Xc1ZaAiS8ARJXpZliXAomR94siiiMx8ZBOkXGTlnH0F/9ov1xPtWwEqP9wAAAAASUVORK5CYII=
@@ -1478,6 +1478,17 @@
 25.7.0  - Fixed: Style of "original title" elem in the compact reference mode.
           Added: Videothek
 
+25.7.1  - Added: LUME, ZamundaRIP
+          Removed: xThor, iDope, TeRaCoD, NTELogo, TamilBlasters, Yoinked, ArenaBG, Zamunda-stolen (zamunda.net), Zamunda (zelka.org)
+
+25.7.2  - Added: Aura4K, STC, C411, La-Cale, Torr9
+
+25.8.0  - Radarr: Add more error checks and logs to new_movie_lookup(). [ Blind fix for https://github.com/Purfview/IMDb-Scout-Mod/issues/318 ]
+
+25.9.0  - New feature: Support search by TVmaze ID - %tvmazeid%
+          Updated: NBL, GPW, DDLBase, ACM, Torr9, Toca Share
+          Removed: UHDB, BitSearch
+
 
 //==============================================================================
 //    Notes.
@@ -1624,6 +1635,9 @@ The IMDb id without the tt prefix (e.g. 0055630).
 #  %tvdbid%:
 The TVDb id.
 
+#  %tvmazeid%:
+The TVmaze id.
+
 #  %tmdbid%:
 The TMDb id. [it's not unique]
 
@@ -1685,23 +1699,7 @@ var public_sites = [
       'searchUrl': 'https://animetosho.org/search?q=%search_string%',
       'matchRegex': 'No items found',
       'TV': true},
-  {   'name': 'ArenaBG',
-      'icon': 'data:image/png;base64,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',
-      'searchUrl': 'https://arenabg.com/en/torrents/?category=1&text=%search_string_orig%+%year%',
-      'loggedOutRegex': /Cloudflare|Ray ID|>Грешка<|Lost password/,
-      'matchRegex': /no results found|Не са намерени резултати/},
-  {   'name': 'ArenaBG',
-      'icon': 'data:image/png;base64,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',
-      'searchUrl': 'https://arenabg.com/en/torrents/?category=2&text=%search_string_orig%',
-      'loggedOutRegex': /Cloudflare|Ray ID|>Грешка<|Lost password/,
-      'matchRegex': /no results found|Не са намерени резултати/,
       'TV': true},
-  {   'name': 'AXEL torrents (BG)',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAABTVBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAWUCAn4BADQCAXoAAACS1PY2NIsCAXcqQrEPFJ0DAomK0/l7yPYCAYO45PsAAADJ6foBAEsBAEoQF38CAXQDAZ/6/f/u+f/i9f/e9P/O7v+35/99yvptt/JTjN0mO7ofLLMuMLL1/P/w+v/r+P/W8P+u4/+d3f/U6PnF4fnD1/SYxvNhoemRsOdWj+BMgthEb9JBac89ZM01VcYqRL0UHq0LDqYTEaX+///l9v/R7//H7P/A6f+x5P+m4P+B1P+Y2v6T2f7D5v3R6vzp7fmFzfmUzPba4vPQ2vOIxvOdxvKCwvJrsO+Rwe2tx+yNu+xytOyEr+dwoeZcmOSur+Fvm+FShdyanttqjtpKedZ2fM9ZdM9OZss4WshCTb0sTL0nOLIbKLEXI68aHasICaPO1hYDAAAAH3RSTlMAHy6QDgeIbkcn4d3Du2BC6uq9vbq0tK6inpKIiFdXzL97VwAAAO5JREFUGNMlj8Vyw1AMRfXsF9tpqMytzBhmhjIzM3P7/8sqk7PTmZF0LxCJiU3brY8ucBgwa2Vz+06t9TPOQkBMGxlzbeO01vQxFiaTMDVNX7Guyjcn1/fzDGDSVNWUcW7fNv2gElE4nG0tHebz285Dq4PFgsyg6uyk1zMH1YbXxRddEqDhlku7lxdP7Q7iY0oUwHuvP1c0NVn8QrzbIzH27bXf0mrSyLrYG6aVRfzr/h4t66vHAWKUjvIpRAwKVu4TcUikt8BiiD279EHzTJyCQSg8F/FfEUeiYpyi9w1TZEkUJVmhcgM4EwjGgfgHbQ4jpxP2hocAAAAASUVORK5CYII=',
-      'searchUrl': 'http://axelbg.net/browse.php?search=%search_string%&cat=0&place=intitle',
-      'matchRegex': /Nothing found!/,
-      'loggedOutRegex': /Cloudflare|Ray ID/,
-      'both': true},
   {   'name': 'Apps4all',
       'icon': 'data:image/png;base64,AAABAAEAEBAAAAEAGABoAwAAFgAAACgAAAAQAAAAIAAAAAEAGAAAAAAAQAMAAAAAAAAAAAAAAAAAAAAAAAD////////////////////////////////////////+/v79/P349fbu5OjfztTLrbn////////////////////////////+/v77+fry7O7k1dvPtb+4kaKib4eSV3KJRmP////////////////+/v79/Pz18PLl19zQtsC5kqSkc4uUWXqLS3aKSnqQVIGdZ4/////////////9/f307vDh0NXLrri0jJ2fa4aPUneKS3+OUoubZpeugarCob7XwNL////+/v76+Pjp3ODSucG8l6SmdoqSVnaJSHSMUIqZYpKugqjGp8Xbx9zu5O/7+Pr+/v759vfl19rPtLy5kaCjcIeRVXWMTXWRV5Khbpq5lLfRuNPm2Oj38/j+/f7////8/Pzs4ePVvcK9mqWoeY2ZY3yRV3WTW4ujcpy9mbrSudPl1+j38vf9/f3////////6+fnl19nNsrq3j52kdIiTWXKKSW2OU4qjcZy/nL3ZxNrs4e77+fv+/v7////////8+/vo3N7RuL+6lKGoeo2WXXSKSm2NUIidaZi5k7bUvNXo2ur49Pn+/v7////////+/v707/DezM/GqLKxhpegboWSV3SPU3+VXpGqfKTBoMDXwtjr4O359/r+/v7////////+/v707+/ezNLHqbOyh5idaIGOUHSMT4aQVY2gbJq5k7fPtdDj0+Tz7fT8/Pz////////+/v75+Pjq3uHUvMO+m6ipepCWXHyMT4GNUI2RV42ib5y1jbLLr8rdytz////////////////+/v749fbq3+PWwMjAnq2rfZOXX4GOUYGLTIWNUYqXX5OicZ/////////////////////////+/v78+/vz7e/j1dnQtsG5k6WkcoyUWXqLSm+HQ2f////////////////////////////////////+/v78+/z28vPq4OTZxczEpLCtgJL////////////////////////////////////////////////////+/v79/P359vcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
       'searchUrl': 'https://www.apps4all.com/app-search.php?q=%search_string_orig%&log=1&x=0&y=0',
@@ -1804,7 +1802,7 @@ var public_sites = [
       'both': true},
   {   'name': 'DDLBase',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAABC1BMVEUXYJMXYZUZYZQSXJERW5DC7PO92uEobZkVXpIPWIwVWooXW4kWWYfH8PfZ7PG62eG51t2l0dywz9iSwM2FtcR6qLZek6pejqJGe5UVWYjd8PO/6fHQ5erH5Oqz3ei73OXC3eOr1uGz1Nyiztylx9WZxtSVwdCOusdzprl2pLRom7Fvna1sm6w+fqRajKI0dp8zdp5Cd5QiZpQYXIwFT4bY9frN9PjS6/C34uq34erM5OnF4ejG4eet0d+o096jz9u509qWx9emytaozNWgxtWsy9SoytGjwM2bvsyQvcuMusiCsL59qrlbmLdumrBRj7B0na5ZjqdYjqZCe5stcZsfZpctZ40LVYkGUYkY0BJsAAAAxklEQVQY04XMxa4CURAE0GaccRfc3eE93N1d/v9LmFx2bDhJ9aLSKXBhGIp7P3CCYFBwQBi6Uq7R5UrtRjPo3zsm/fGBn0y2Ul4MFf0O1etSQaqZeHpQMaNUOaZK88iKvbvbeCOjKNndUCnoyXSpQUDxaNrVi1m1z7mSZe6LEP8nQ1FBiLZJPSOE1jlI+MSILPpGsrg8BAKPF6SC4dhUkib26W8RVq80FDQtnzUMI69r1naTtoDleYflOKfO8azDc3XwfIGf3m6GFmTnjB29AAAAAElFTkSuQmCC',
-      'searchUrl': 'https://ddlbase.com/search/%tt%',
+      'searchUrl': 'https://ddlbase.com/search2/%tt%',
       'loggedOutRegex': /Cloudflare|Ray ID/,
       'matchRegex': />Pages:  </,
       'positiveMatch': true,
@@ -1851,11 +1849,6 @@ var public_sites = [
       'searchUrl': 'https://eztvx.to/search/%search_string%',
       'matchRegex': /No torrents found!/,
       'TV': true},
-  {   'name': 'Energy-torrent.com (BG)',
-      'icon': 'data:image/png;base64,R0lGODlhEAAMAPABAOwPNf///yH+FUNyZWF0ZWQgd2l0aCBUaGUgR0lNUAAh+QQFCgABACwAAAAAEAAMAAACHIxvgMvKD9xbcdIgLd46eS1lR0SOSWUp4oR2UwEAOw==',
-      'searchUrl': 'http://energy-torrent.com/browse.php?search=%search_string%&cat=0&incldead=1',
-      'matchRegex': /Нищо не е намерено/,
-      'both': true},
   {   'name': 'GloTor',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAgVBMVEW7iES7iER/fwC7iET///+8ikf+/fzr28fy6Nv7+PT17eLhy63SsIPRrn/MpnPLpG/Dllq9i0r59O738uravZjXuZLInmfBkVO/jk38+vfw5dfu4dDs3szo18Dn1b3m07rcwp7l0bbfyKjdxKPUtInNp3XGm2L17uXv49PjzbHFmmAWc7RYAAAAA3RSTlPmfAI6nT8aAAABCklEQVQ4y52T2W6DMBBFTbjYZgsGwpKwpUmTLv//gR0T1NYQB4n7YsnngIYZhu0c5lrDnB1z3JdxGHstEF/JNmHfS5HYheQTlA+bUL9B51hYhCTXuI1qSw0HTliUtiK9gXAWW78iFcSb6uF6SyFtiQ8ewbjP4X8vhI54qLsQQOcwF84TLzjGnGdCSfcdnbGGfrB4gycBmVIhGTXpUr0DkSnQja90ATiGSh9ITCGYHlHx2MMIuBlCAgj3X8S8hiv4/Q8rPbDeEASa335HLQflZAgNtWDM/ZIRXAoCsnLr/VViih/EhkBt5BmfWFeU6XyaVY5H8q+b93TcKpTBaSjKzb/99tViq8u7uv4/rJwU3R6VapwAAAAASUVORK5CYII=',
       'searchUrl': 'https://glodls.to/search_results.php?search=%search_string%+%year%&cat=1&incldead=1&inclexternal=0',
@@ -1894,17 +1887,6 @@ var public_sites = [
       'positiveMatch': true,
       'spaceEncode': ' ',
       'both': true},
-  {   'name': 'iDope',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQMAAABtzGvEAAAABlBMVEUAAADpQjWXqLtEAAAAAXRSTlMAQObYZgAAAHlJREFUGNOd0MEJQyEQBNAJOfxjSrAUS/OXZilbgkcP4mT+DoGE3P6iPFhXBhZwld6mqEGeQBtkNwOgWGYb+k2jLURH7SJQ1BCqg+PiacCZKONq1PVN+eG17+Dv5j/BsWDy0NU5TGGAqg/dnAbJNstME0kuKydQc2VvvJ2u5Jy7+qoAAAAASUVORK5CYII=',
-      'searchUrl': 'https://idope.se/torrent-list/%search_string_orig%+%year%',
-      'loggedOutRegex': /Cloudflare|Ray ID/,
-      'matchRegex': /Oops!/},
-  {   'name': 'iDope',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQMAAABtzGvEAAAABlBMVEUAAADpQjWXqLtEAAAAAXRSTlMAQObYZgAAAHlJREFUGNOd0MEJQyEQBNAJOfxjSrAUS/OXZilbgkcP4mT+DoGE3P6iPFhXBhZwld6mqEGeQBtkNwOgWGYb+k2jLURH7SJQ1BCqg+PiacCZKONq1PVN+eG17+Dv5j/BsWDy0NU5TGGAqg/dnAbJNstME0kuKydQc2VvvJ2u5Jy7+qoAAAAASUVORK5CYII=',
-      'searchUrl': 'https://idope.se/torrent-list/%search_string_orig%',
-      'loggedOutRegex': /Cloudflare|Ray ID/,
-      'matchRegex': /Oops!/,
-      'TV': true},
   {   'name': 'ilCorSaRoNeRo',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAADFBMVEUAAAD9/f0ICAiNjY3eyTnSAAAAAXRSTlMAQObYZgAAAOFJREFUKM9tksENgzAMRdMDI7API3AARYrUDNB7L+zRETjUEeopo2SJsEEv1D9OiIAagngx3/4oVkrdxhSdQow58N4U6BnaAgO+2kPkOrqAEkkyES0QJYhEDgC9Jo7AFQAW4DMYwAwQvVS4wie67zvDw5vFFpi8me3yFxZcGWzuU8ELFG+A6hog/7ODgV5gFVgBmrwlrJDA6W0LkV4A3kYvZFDYyQMABRYg7fJ99na1Y2Dnkqmac7W29hkYigNA9TaoRksldt0zIIFU6PmAkUAqdHz0T4H7eB6KOi7HQTqM2A8RQfXApJc3dAAAAABJRU5ErkJggg==',
       'searchUrl': 'https://ilcorsaronero.link/search?q=%search_string%',
@@ -2172,19 +2154,6 @@ var public_sites = [
       'matchRegex': /botrec":\[]/,
       'spaceEncode': ' ',
       'TV': true},
-  {   'name': 'TamilBlasters',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAD+/v43msJKqs4hjbhgudqY1ep4yONpqcHv8/R/tsm23eiYwM7k8PPl6OrV5OhWXu2yAAAAAXRSTlMAQObYZgAAA2xJREFUSMetlTFoE1EYx+Om4OA3iF6TUEgyFOyU52HUiBBuEHQ7Hg214mbACiJ4zaCD9AxWVPAEhQ4KomlirIiW1moXsVC0DWgER6GLTh3aOigFwf/33r1rm7bi4C8EAvf/fvl/73Ik9l9YmJ1trFJv1DVD9Y/6+s7+/ql+5gwzwJRBD7iuAjMTE+pSiSkznudJT0rpFudZMMXDGh4OpyVjX0HguxGwoswKDyiB6/YhMLdeMMACoAT2IQRGNmsAWCDE7Vjs6dYNwCKW+JtAzMMQCUCbQLBhZK3ACwUuI8AiDFs3QCA0YP+SOUAP40aQRQc2nJubGxhtzqhXTR5oNptVLTCGsy36+YE01kqlRZQQTDab1R1KLXp1gQyTt4iSLIgMJRhWnlgBxi2yKJFHQAnAPALoAMNo+TlZjdroElHlGQxakOZAqeS1aNwr91ESK9wgms5TnAWR4fJcQAvN2ZOUxBn0Eo0d1l+RBgjUypeI6YChijNs0VgeAS1IcaDnNDF7lEHKljYw2nDNOzmM/sNfuAMgepSnTsHjgAM9vb0BvWnUYKhI+yg2gCHN4zpQrXrFgMak7LOs2UZtie4KdGBBZOiBYVzKw6RIumIfDCAMVDzJBreYJ8ZKDIpu6kyxIDJIY1DcS2uDCVSlMhTdvJWsV6vnLXrXTUktyGiDNAYLu3ct0W4YUhCYDtrguujOd+C6lUAHNQ/YIJWhYrMBHKTO4zAoCgXuEBksdQeOUPwEBzLrDWP2qiFuDAVlqBRdlw3h+e1/aCVOUBzjwFljyNn7yML22KIDBkw7TiHs4KLDSwEDTTYar4mWu/GpDq46zm21ps0dcAc01uBx0lzUHfAQGYPiRwoGJp5xnE9ssHMBTQpjWEmlugJiOtCDO+ApDOgOFsS3Fut+BkfgDzGooDrYdq5Fcf4JpUIKjqbg6A5+9gXRr6FBfzDiKr+dyIDTIwrWQ8FyQQceCV8cok14HBlyOXGKNpB0woAvQHb099f13P/sAHUOgkl3KdJdKYOjmOcO5jkE4U3UmA7CPIfmFJg1AT8reHxzgTGkGT3OAocFUQd/ywbGsEEAheHYrlhsWo1vISjgD+XbhgZr6EZgu2mQaReAKwhs840AhjbBsbcxsBcCNb+xwc2Y4n3OzLetgOuaHQ/aGX4wDGL/wh9MyU9TkMmPTwAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://www.1tamilblasters.pm/index.php?/search/&q=%search_string_orig% %year%&type=forums_topic&search_and_or=and&search_in=titles',
-      'loggedOutRegex': /Cloudflare|Ray ID/,
-      'spaceEncode': ' ',
-      'matchRegex': /Found 0 results/},
-  {   'name': 'TamilBlasters',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAD+/v43msJKqs4hjbhgudqY1ep4yONpqcHv8/R/tsm23eiYwM7k8PPl6OrV5OhWXu2yAAAAAXRSTlMAQObYZgAAA2xJREFUSMetlTFoE1EYx+Om4OA3iF6TUEgyFOyU52HUiBBuEHQ7Hg214mbACiJ4zaCD9AxWVPAEhQ4KomlirIiW1moXsVC0DWgER6GLTh3aOigFwf/33r1rm7bi4C8EAvf/fvl/73Ik9l9YmJ1trFJv1DVD9Y/6+s7+/ql+5gwzwJRBD7iuAjMTE+pSiSkznudJT0rpFudZMMXDGh4OpyVjX0HguxGwoswKDyiB6/YhMLdeMMACoAT2IQRGNmsAWCDE7Vjs6dYNwCKW+JtAzMMQCUCbQLBhZK3ACwUuI8AiDFs3QCA0YP+SOUAP40aQRQc2nJubGxhtzqhXTR5oNptVLTCGsy36+YE01kqlRZQQTDab1R1KLXp1gQyTt4iSLIgMJRhWnlgBxi2yKJFHQAnAPALoAMNo+TlZjdroElHlGQxakOZAqeS1aNwr91ESK9wgms5TnAWR4fJcQAvN2ZOUxBn0Eo0d1l+RBgjUypeI6YChijNs0VgeAS1IcaDnNDF7lEHKljYw2nDNOzmM/sNfuAMgepSnTsHjgAM9vb0BvWnUYKhI+yg2gCHN4zpQrXrFgMak7LOs2UZtie4KdGBBZOiBYVzKw6RIumIfDCAMVDzJBreYJ8ZKDIpu6kyxIDJIY1DcS2uDCVSlMhTdvJWsV6vnLXrXTUktyGiDNAYLu3ct0W4YUhCYDtrguujOd+C6lUAHNQ/YIJWhYrMBHKTO4zAoCgXuEBksdQeOUPwEBzLrDWP2qiFuDAVlqBRdlw3h+e1/aCVOUBzjwFljyNn7yML22KIDBkw7TiHs4KLDSwEDTTYar4mWu/GpDq46zm21ps0dcAc01uBx0lzUHfAQGYPiRwoGJp5xnE9ssHMBTQpjWEmlugJiOtCDO+ApDOgOFsS3Fut+BkfgDzGooDrYdq5Fcf4JpUIKjqbg6A5+9gXRr6FBfzDiKr+dyIDTIwrWQ8FyQQceCV8cok14HBlyOXGKNpB0woAvQHb099f13P/sAHUOgkl3KdJdKYOjmOcO5jkE4U3UmA7CPIfmFJg1AT8reHxzgTGkGT3OAocFUQd/ywbGsEEAheHYrlhsWo1vISjgD+XbhgZr6EZgu2mQaReAKwhs840AhjbBsbcxsBcCNb+xwc2Y4n3OzLetgOuaHQ/aGX4wDGL/wh9MyU9TkMmPTwAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://www.1tamilblasters.pm/index.php?/search/&q=%search_string_orig%&type=forums_topic&search_and_or=and&search_in=titles',
-      'loggedOutRegex': /Cloudflare|Ray ID/,
-      'spaceEncode': ' ',
-      'matchRegex': /Found 0 results/,
-      'TV': true},
   {   'name': 'TGx (Fake)',
       'icon': 'data:image/png;base64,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',
       'searchUrl': 'https://torrentgalaxy.one/get-posts/keywords:%tt%',
@@ -2304,7 +2273,23 @@ var public_sites = [
       'searchUrl': 'https://yts.lt/browse-movies/%tt%',
       'loggedOutRegex': /Cloudflare|Ray ID/,
       'positiveMatch': true,
-      'matchRegex': /img-responsive/}
+      'matchRegex': /img-responsive/},
+  {   'name': 'ZamundaRIP',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAcCAMAAAA3HE0QAAACrFBMVEUAAAAFBAAAAAA/OAAAAAACAgAAAAAAAAByZxQtKAAvKQAlIQAZFQAIBwAFBAAEAwAKCQAAAAAAAACnlACikACdiwCRfgROPgGEdAB+bABgVw1QRANUTAw6MwBNRAMeFwEWEgEDAgAFBAAEAwAEAwAAAAD551Gomi3l0z5VRAKhjgCXhgC7rDCSggCckDAxIgCfkSSIeANcUgCNgCGRghBBMgIdEQB8bQBmWgByZQATCQBjVgBPRgAfFgATCgApHgI8LgFnXRQ6LgJfVABTSgBGPQBHPwA1LwA3MQUeFgA3MQMwKgESDgAkHwIkIAAeGwANDAAiHgAEAgAVEgAAAAD/4gD/5AD/9In/5BD/8of/84X/8Xn+73X/5Aj/5gD53QD87GX/60Dx1wDhyAD/84H/7k/HuUv/6TvlzhT73wX84ALv0QHw1ADkywDFrwD/9Ib57Iby5X7/8X3h1Xb253X/83D/8Wv05Wb/8WPi02L/7VzczVrBtlrv31n/7FXi0VG/slDEtk7/603TxEzw3kSzpkL/7DnCsjj95ze+rjX/5y//6CeekCa8qiX/5R394xC6pxDs0wr43Qnw1gnbwwmtmAPp0AHiwwHWvQHTuwDPuADLtQD/9YP/8oH67YDz5n/87n777Xf/8nbj1nPv4G/15m7Sxm7/72z36Gvu32TRxGPazGDk1F/Pwl/Vx13Lvlr451j76VXz4lTWxlP/61Ll1VLNv1LBtE/q2k7k0k7/6krcy0q1qEa+sEXUwz/24De0ojPeyzLjzzHbyDGuoC/Ity7v2i3ItyzPvSjt1yfZxSXgyyT54iLJtiL/6SDs1R/BqR2yoRzt1BZgURBwYAzz2Qjt0gXTugPEqQP84QD12QDz2ADiyQDewgDZwADWuQDCpQCxnQBSNwBLLQDZWQXDAAAAVXRSTlMADxW+JRkJBuappKCIcWdcRT0q/fz7+ff18t7Y087JrIRjWFNKNv7+/f39/fr6+fn4+Pf29vX19PPv7+nn5+fm4+Hb1c/PysW0sa+vqJqOjIyEg2BP8LOOTQAAAhBJREFUKM9iwAoYg+ys+BjwAGX9x4/k8SlQtb5/11kVjwI25mlJs92Z8KjgmjkzVyRAkAm3ghmzZiUJSzCz4JBncsnJTb4dF5fHyYhdQYhYWFZ8fGhoqCQ/djd6Tcm6lpUZGhr2wBOrAn6TiKuTMycBFUx3wCYvKHUyNmNSfz/QimxxLPIqMgfPTTydeT4CqCBHE0NaiIdDo23yiTNTDsVimsAoxM8tpaOWeulsS0ZvRyjIDU4AQWTYmYQEFBW45DgM9m2o2Hjq6KZjF3d0gxTckAdKsijxeMhwGKu3765NKC1NqO9sTmjp3ZoaAVIgxsegwumol7ZmaXTKnPyolOjy5tbGlWX17bUVXaEgJ0izMNgeiMkPD4+MjIyaW1K9d8/6JYtWbEsrX74rFmTAVAUGBrMLbemJQLD/cGdrzeJ5KQurG1bHxNRFgAyYBjSAwUcrLDTs1owJRxqKC8LDF1RuX1tSFL0FLH/TEJTsWLlF4vN6aoCyUdEJO9NWFUZFxaTHhoIt8GUDex4wf4vLlWVVTendGcfXzQ+PLKrrCwWDh95M0EBQNJ0YGxqWNKGxMDwypgkiHRYvyskKj10e89y45J5lkdFVHREQ6bB7loFIaYVd2U37yubULqAsWDo0WZdZADWKWHntr8eBJeNCc/IkmIMxk5qSq2hyfNKd2cKScn4CUGl0Q2SNbGS5edHSOgDnpLln6ef87gAAAABJRU5ErkJggg==',
+      'searchUrl': 'https://zamunda.rip/api/torrents?q=%search_string_orig%+%year%',
+      'loggedOutRegex': /Cloudflare|Ray ID/,
+      'matchRegex': /\[\]/},
+  {   'name': 'ZamundaRIP',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAcCAMAAAA3HE0QAAACrFBMVEUAAAAFBAAAAAA/OAAAAAACAgAAAAAAAAByZxQtKAAvKQAlIQAZFQAIBwAFBAAEAwAKCQAAAAAAAACnlACikACdiwCRfgROPgGEdAB+bABgVw1QRANUTAw6MwBNRAMeFwEWEgEDAgAFBAAEAwAEAwAAAAD551Gomi3l0z5VRAKhjgCXhgC7rDCSggCckDAxIgCfkSSIeANcUgCNgCGRghBBMgIdEQB8bQBmWgByZQATCQBjVgBPRgAfFgATCgApHgI8LgFnXRQ6LgJfVABTSgBGPQBHPwA1LwA3MQUeFgA3MQMwKgESDgAkHwIkIAAeGwANDAAiHgAEAgAVEgAAAAD/4gD/5AD/9In/5BD/8of/84X/8Xn+73X/5Aj/5gD53QD87GX/60Dx1wDhyAD/84H/7k/HuUv/6TvlzhT73wX84ALv0QHw1ADkywDFrwD/9Ib57Iby5X7/8X3h1Xb253X/83D/8Wv05Wb/8WPi02L/7VzczVrBtlrv31n/7FXi0VG/slDEtk7/603TxEzw3kSzpkL/7DnCsjj95ze+rjX/5y//6CeekCa8qiX/5R394xC6pxDs0wr43Qnw1gnbwwmtmAPp0AHiwwHWvQHTuwDPuADLtQD/9YP/8oH67YDz5n/87n777Xf/8nbj1nPv4G/15m7Sxm7/72z36Gvu32TRxGPazGDk1F/Pwl/Vx13Lvlr451j76VXz4lTWxlP/61Ll1VLNv1LBtE/q2k7k0k7/6krcy0q1qEa+sEXUwz/24De0ojPeyzLjzzHbyDGuoC/Ity7v2i3ItyzPvSjt1yfZxSXgyyT54iLJtiL/6SDs1R/BqR2yoRzt1BZgURBwYAzz2Qjt0gXTugPEqQP84QD12QDz2ADiyQDewgDZwADWuQDCpQCxnQBSNwBLLQDZWQXDAAAAVXRSTlMADxW+JRkJBuappKCIcWdcRT0q/fz7+ff18t7Y087JrIRjWFNKNv7+/f39/fr6+fn4+Pf29vX19PPv7+nn5+fm4+Hb1c/PysW0sa+vqJqOjIyEg2BP8LOOTQAAAhBJREFUKM9iwAoYg+ys+BjwAGX9x4/k8SlQtb5/11kVjwI25mlJs92Z8KjgmjkzVyRAkAm3ghmzZiUJSzCz4JBncsnJTb4dF5fHyYhdQYhYWFZ8fGhoqCQ/djd6Tcm6lpUZGhr2wBOrAn6TiKuTMycBFUx3wCYvKHUyNmNSfz/QimxxLPIqMgfPTTydeT4CqCBHE0NaiIdDo23yiTNTDsVimsAoxM8tpaOWeulsS0ZvRyjIDU4AQWTYmYQEFBW45DgM9m2o2Hjq6KZjF3d0gxTckAdKsijxeMhwGKu3765NKC1NqO9sTmjp3ZoaAVIgxsegwumol7ZmaXTKnPyolOjy5tbGlWX17bUVXaEgJ0izMNgeiMkPD4+MjIyaW1K9d8/6JYtWbEsrX74rFmTAVAUGBrMLbemJQLD/cGdrzeJ5KQurG1bHxNRFgAyYBjSAwUcrLDTs1owJRxqKC8LDF1RuX1tSFL0FLH/TEJTsWLlF4vN6aoCyUdEJO9NWFUZFxaTHhoIt8GUDex4wf4vLlWVVTendGcfXzQ+PLKrrCwWDh95M0EBQNJ0YGxqWNKGxMDwypgkiHRYvyskKj10e89y45J5lkdFVHREQ6bB7loFIaYVd2U37yubULqAsWDo0WZdZADWKWHntr8eBJeNCc/IkmIMxk5qSq2hyfNKd2cKScn4CUGl0Q2SNbGS5edHSOgDnpLln6ef87gAAAABJRU5ErkJggg==',
+      'searchUrl': 'https://zamunda.rip/api/torrents?q=%search_string_orig%',
+      'loggedOutRegex': /Cloudflare|Ray ID/,
+      'matchRegex': /\[\]/,
+      'TV': true},
+  {   'name': 'Zooqle (Fake)',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAAAAABWESUoAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAALfSURBVDjLNdDPb1VVFMXx8w+Zd+869xZq3ogB5tXaQPVVH5o0dqCdFqtoTKiJE2eKDVVImqAGfzRhZhBNiUaRRIyCBrRo6D57r73P/TccFNfsM1mDb/KiNeiuWilh1YMsJoOLubp7UqqJVFcrEaJR6BxEvJBuZprEJNxscCVDKBQjXV3Ui5p4KhZW3bWUaladrFKrFXWNEq6avLjS1A9/fxTFy0DTMHdVYXX1SKU6Qz+eziNPNv4YqFIOd1bmkRfOXlMPJtL17gxHG18V8u6Zx8JaEU1eyHWg3/3z+ylw7JfKV4F+9/7+FGhvl5Lcyh6AnXD5ax542b8EsOOUB/PAKplIewPoH5gwNoH88E2gf1hL2OtAliEZOQMWxEx8B8BPZ4AFqjsvAvhBk3E4AcyU4nIFwN4JYBYlVD4BsFeSk1NgUbxK/QjA/hRYHApdLh09qMkGcPxQjfoOgH82gOP/kowtAI8smcVnAK64mJ0EVvgpgF2a6klgrDVVVZsB4+t6sAnkfbMZMP5G/z4L4GmriWr11gTAGEC/7eE//y9g0T2RpB6cHwPoX/qxiKkePhYw0ZqieEhouff1balqqjJY3LlpXraBpzgkMyvUKi431ifPnL9X728tTdavi+hlYCkixRAuFPPtLo9G+cXvVvPoiTZ/ILqLuefMUnUtF8Tsw4y+n2vaJ9tRh9zk9/VqHq+4JxfK2uqNrdz2bQPkUW6bpukavH2hn3vBmUoor3UZTYcW6Nrcom2aJjdANzcVS0aWeBejLnd932L582fbJnc5dyMcw7IykVrN38tt07a5W7tTf30lt82oafO5Dqc9kliUErz51nRxZfMrWrHyxWvPLy6f+/YW2lPFEz1EizPoQYq4Ueji4b8Bp6snqypiQVczFlY7CkPzgzGWjMmCpKl7DNVJpbs7WQt5Ckseyb2WwiI0CdLoGj6Iq1dd6JelpKqVDGdVJ6OGSARJc2oJd/0PjOCOB72CPu4AAAAASUVORK5CYII=',
+      'searchUrl': 'https://zooqle.io/?keyword=%tt%',
+      'loggedOutRegex': /Cloudflare|Ray ID/,
+      'matchRegex': /did not match any/}
 ];
 
 var private_sites = [
@@ -2329,15 +2314,17 @@ var private_sites = [
       'both': true},
   {   'name': 'ACM',
       'icon': 'data:image/png;base64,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',
-      'searchUrl': 'https://eiga.moi/torrents/filter?imdb=%tt%',
-      'loggedOutRegex': /Forgot your password|Ray ID/,
-      'matchRegex': /<tbody class="torrent-list">\s*<\/tbody>/,
+      'searchUrl': 'https://eiga.moi/torrents?imdbId=%tt%',
+      'loggedOutRegex': /Cloudflare|Ray ID|Service Unavailable|forgot-password/,
+      'matchRegex': /torrents\/download|torrent-search--poster__poster/,
+      'seedingRegex': /torrent-activity-indicator--seeding/,
+      'positiveMatch': true,
       'both': true},
   {   'name': 'ACM-Req',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAC8VBMVEUAAADOIzWjLUzeGiRDRZZQNoJhQYRHR5FnQIHFJj1/Nm2yHTZdRIqpMFTLITVGS5zfISzBKENES5qNNmWuKU1DSJfHJDqMMWJmPHTJJTKUNGCHOGrLJjreICxXRY5ISZilMVjLJjyyL1JjQoSAO3GLNWZ9OnGSNGBBSpuiL1emL1K4KUVTR5GAOW6aMlugMFezK0puP3xNR5SPNmaKOGqvLlFxP33UJDVFTJ9aRIxDTaBuQH9uP33kHymLNWZMR5NdQ4jcIC08S5+xK0zQIzWzKkiHN2lnP4JJR5R1PHeLNWfiHiaMM2OzKEG9JTtzPXd5O3OMNWR7O3RpQYKdMluFPHJYR5HQJTniIC14PnxXRpHtICpbRYvDKkSmMVdHS5y0LlDeIi/jICx2PXlIS56fM13BJz+FO3F3PXg/TJ+wLU55O3SjMlyLOm9nQYO5KkV6PHRgQoflHiiYNF9MSJWFN2meMlunL1VzPXnbHy6EOW2VMl8+SZ5iQIO1KkfFJj7mHCa7KUPZIC5oP35RR5FzO3OZLleANmxtPnpJSZbWIzPAKEJ5PXiEO3DaIS7CKUJWRY1iQ4XdIjFDS5y5LEldRYtjQ4eaNF9QSZlyPnunMlpPSpmXNWKPNmbKJzt4PXfKJTtfQoc+TKBCTaOKO3DGJz57PHRJS5usMFWVNGK2K0jgICxbRY2hN2W+KUTOJTfcIjKNNWVnQIG9K0eRNWNCTJ2pLVDVIjGXNF+HPHRGS5uyLE7TIzRXRIxeQoaKNmY8TqRTRZHlHShsPnzrHyjhHijlHSadMVtnP4HDJjx1O3jlHiXDJDy+Jj6eL1ZYRYtZPYXMJDfMJjtdRImVNWHiICqMOm/EKUNrQYOdM19zQ4StNF6jMVdKSJeJOmzFJz2RN2ixLlBcRIfTKUGfMFfcIC1dQ4jIJz7DKkN1PnfgHSe6KEPCKUO+Jj91PHdFSZrRIDNRRY/SIjJNR5LXIS9WRIxISJbJJThcQ4esLU2+KEFa1GCpAAAA8XRSTlMA/gURDQb+FP78EAj8+w3792xqNyclGgwJBv79/Pz7+fXu2LCFeFxVTj/+/v39/f39/Pr69PHv59/Qy8uupZF3cmZaWE1FRDw4NjApFxUR/v7+8/Hx7Orl4+Df3tfX1NPNyr+6uLS0sK2po6KhoJ+cl5SRjYaCgHJvbGtnZGRhXFtUU1FFKSMe/v38+vf19fPy8e/u7eno5+bm5dra19fPz8W/vr63tbSzsbGxrq6trKyqp6SgnpiYlpKPj4+Oh4eGhoWBf3ZgXFpXSTo1Ly4jG/748+zs6eje2tLRz8zLysK9ubmqn52RjXx7enZyXkI3r2MKzAAAA3hJREFUSMdiGAVkAEk+ZiDgkyRSObP36YYjxxqONJz2ZibGdO9jtq+Kog8dii46auvozU3QeJfKoujVSQIREQJJtldtjzYRsETMMWn70z4BWRAQEBBYvSHRUQyv+U2ViRGTvsBB36TESnx2AOTnuGGPedcnJNBlvme9C0713Ge2m5tfZEQF4es/4PZAvWC4zHcgkLmkOE8xXFEGyJJZ4AIOKGyhxeSStpQTDBbcTxN8/HypoiIn57yTfGD1Z8Ww+OBNbPevX7+6+6/nvxV0rT/5Yl1af2w9HyR2Guv4MCwQaVynDQRTNq96LcLHJMl3tnFzrKAfVPZMviu6q8TrANqdYAAEU7LqoNb7Cgr6gpwj4urs7Jy/ylmMCdVFu5VMf/78afpwmwhMyBesXjMrQUkpQclUKUsTJTm2la/g1dLSiit3RTGI6dw2BV4Q0OI1XSGCLHPueI6Cvr5+yBMUUSYfzRyFWXFxsxT0Fe7cLhdHktFce1NPTy8ktdgHxV7146mpZdXqZdP1QnaU5bShaJguJSV1ZYcqF7IG4eKVxdWq1cLqc6Sk5mxZ6YUsBZD6A+PAQOO5dsgamITt7FQ3btnv5rXRONDYZK4bkv+8qu5JS0ubLCltRwpq4VJV9f12ubnCEqXXTICyuW7iCA1LQnV1dXvTVTwRGtqrVNzUqtTSd/pwqaqkh/bqhu7kQkgWLAsKCAgImq/GChNiPZWRXQCEKmpcEj5crWrLgnpUEBq43lXM9Pf370muaIWKSHhmmEVGzrdOTj4F9o+4Z0bkS4STJJptzAw7OgytbQ5fgJjvfhgoYmg20+bWCQaoCNAwBPC0BugGBwgE59W6s0uwnG/epJwXDOJvsm7Gmn/YHfZNYwOCicrKhbUOtYV5ytMmsoGA8kKwDZjAvXAqD8+PHzyXp655ZrlvYUwMkAfk8lg+cmDFbsVeS0u5r0AgFxY2IWqCHIQdE7XGYe8FrBpYPezto3Q+AoEOmASzwg4ebBG198DuJpaWktkzjD4bfYYCIHPG7JIWCQbR86w4dAAmtLwkXl7+Gwh0fuuUl7+7K0WIhQEPYNeoWW5hNZkfDOTjLVKENNgZ8AIWj11bhaziF0+2SLGwEsrc6oFuPqbPRTWEFmXaWy12ylxUoyEKcTsBS0TfO9UcOODkpCEKM56wHnYgYGFlGAWUAAC1Z0LnX0/3IAAAAABJRU5ErkJggg==',
       'searchUrl': 'https://eiga.moi/requests?unfilled=1&tmdbId=%tmdbid%',
-      'loggedOutRegex': /Forgot your password|Ray ID/,
-      'matchRegex': /label-danger/,
+      'loggedOutRegex': /Cloudflare|Ray ID|Service Unavailable|forgot-password/,
+      'matchRegex': /fa-circle text-red/,
       'positiveMatch': true,
       'both': true},
   {   'name': 'ADC2',
@@ -2438,6 +2425,21 @@ var private_sites = [
       'searchUrl': 'https://avistaz.to/requests?search=%search_string_orig%&condition=new',
       'loggedOutRegex': /Forgot Your Password/,
       'matchRegex': /Request Not Fulfilled/,
+      'positiveMatch': true,
+      'both': true},
+  {   'name': 'Aura4K',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAC8VBMVEUAAACQpMcqPaIkYJ8vW46HlNB+psiJka5xfJ0uMWJGUrU2daw6Y5NRX4pZY4qouM4xX5YjNGQjIVo/R5I0U4E4PYA0Wow6P4JASqIxZpwxPXFFUKM+P2wyPGlCfbBMeKVKY45aZrhOgLBITHZkb8BWirhrgrdrd59ZaZR4gJ9+jKyls96Rm7MvNpEkVIofQncsL3BCSYw4Un9AS7Quc64sS309QXo1Qm46b6JFTZRLUpBBWIFAQ3tSX71RXbZKTHhITHM5SXM5QGtaZbNSW6FZYZdKToBajLhmcLKFkdJ8pcejwtsVHVAVMGUVNGojKH4eHmEWLGAYFk8oMZwXRX8VGk0WFUgZUo4lKoglKYMjJXkVOG8fIGcZF1IYFEsWQXkWOnIVJlonLZEXSYMVI1coLpYmLI0hJHMhI28cG1obGFYXF0sihNEbWpcYQHYWPXUcOHAVIFPm7fY4h9EkcccxdLQpNKcgWqYpMaMXXZ0oUZ0XTokiJ3ggLHMgIWseJWQZI14cHVwVHlIaGVDw9vs3n9o5j88jfc2KpMEgi8AhbcApZ7xTe6Y3bqQbY6AnVYsgRosUIVUVGUrd6vbt7vImv+8ls+usxuU6qeGpvdOftMwkdsqvssSUpb4iZbYsZ7EyZrCRl68tOawsUaaFiqRsfaAoR5kXV5QqU5FlbZAsRZBMZY4gRYYkOIYjOHgxQG0gNGwaLmIbHlHX5PNDxvC4zeRJquQsr+MlpOOpvuB+rN1lj84xhc0qfMqQosg1fciQrMdBgsQwfcAsdb4pWbMzbbCIlK4eea4jYqsebKd5haMvaaBZdZ1leZx0epgnWZY4Xo8lNIxUY4orT4giSX4vS30eLWMqLl0aJVgZI1QfI1H///+PxOyaxepAuehqr+ZQsuQoqOKTteAml95KmdwvltknidiLpdRjl9QintNVh8shl8qrq75+nLthkLmCmbYkcbE4dKksbalCZ5otVppLb5kjVJRVaI4mO44oQYA/SXKhkaeJAAAATHRSTlMAJf7+/jExMTHj2NjXkoQW/f39+/v77u7r6+fY1ta+pqaSkouEhGZmZj0lFhb6+vr67u7n59zc29TU1NTUvr6+vr6+pqampmZmPT0WDqxM0AAAA0xJREFUOMtl03VcWlEUB/AnsDDX3d3d3f2QUHgTlZjMIiTHQBlM7O7O2R3r7s3uXnd376/dK3ymc79/v++c89499yE9MZq5bdzoYcOWrN0xywj5P/2mmOCsDuwneTg5Oy9eaT6gD8+bvuzYYauDjjYkD+cjdmSyZqzFoH/KNxw7BBw0YDhBP+piP3RTryZ7TAxuQwoLUwN3tacydePn/K03OWRwxsfoaH+Ni6u9PZXKZI4fYJi/EbDei05HxzwqhPUgdN5m/XtMx0F23E8iMSq8T52K8wlu1lCZdJAui+4BoyGD8YzGtLgT970vXJbLb/7S0ekRERHGcMgUqwOOwG0Y2d4nHkpTFYkyxVG1qpgWQaOhnebg/MYBBuUM1Wnvyxf5mMiX7yuia39qgIvDVxkhuxd0s1N23DWVLz9AS1XJZAqUri4So2Iud8gsZLsNCR6vh8+14gDfxHwdszQwMLC4S5vfBpxDmYysAQxON1eqDkuUPU5qp2fGBr4+WdehEoVzOBTKOmSUE3S7mxmalIBzUXnlureR54+fbNWmiQATiUuREZDJdmlFYbLzkheXLinOekmOSysKrxMBW1oOR0YAJruQMxpTpJFeZyWSl7F3Ir3O8S/gKYBtbYcjo+DuXF3ycQE+sUlJUVFZ8ZIvCV4P+EIiYDZ7JLIeMFiOGneDr0DLM6s669LbCPfuPsMsbdluQpYZslO/u8IMXAqb5ukpDueU5l5//uSMv9CNxbJ2mITMHgpXW/bq4o1sLYqKOaWDr0pTQ87ExISwrK0dFs5E5hpTqTy60P/296+p+Hq83Ofp1Vw2u9L/zW1rBwd3M3B9p+l4PB4NRVGuqP6zXB7cLILTWZDdsalgmwONgYMHPMO58Gjgx7nB7u4Yho3pj4BMK4feXqJ3fXloEIbl5AhmIDDzt4Ly3+m3hpSUAYdMIFxJCBYIBBMNV3/gBM+OvPTMprwfBVkFwpqGUL8gvyvv8UpTMECfORM43JKmrNpbtcnJDQl+QfHxwZ+UIaZ7oRl6bCmjEFurCmqSP3zzexdUXa1UVk4E9T2ZbzEWrqalhRAaiglylCHLZ+zr7bCJ+YpFQv3nCfCmU2F538ydPdlsJGHwmNWTdvX6/f8AaN5xUPsg/SQAAAAASUVORK5CYII=',
+      'searchUrl': 'https://aura4k.net/torrents?imdbId=%nott%',
+      'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
+      'matchRegex': /torrents\/download|torrent-search--poster__poster/,
+      'seedingRegex': /fa-arrow-circle-up|torrent-activity-indicator--seeding/,
+      'positiveMatch': true,
+      'both': true},
+  {   'name': 'Aura4K-Req',
+      'icon': 'data:image/png;base64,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',
+      'searchUrl': 'https://aura4k.net/requests?unfilled=1&tmdbId=%tmdbid%',
+      'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
+      'matchRegex': /fa-circle text-red|request-status--unfilled/,
       'positiveMatch': true,
       'both': true},
   {   'name': 'AveTor',
@@ -3451,6 +3453,13 @@ var private_sites = [
       'both': true},
   {   'name': 'NBL',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAHlBMVEUAAABGbbFQeMAuUXw1XKJagcogP1lljddtl994oOzaQiabAAAAAXRSTlMAQObYZgAAATxJREFUKM9VjLFuwjAYhM9uLeiGkyhzE6J0NTJipoqVGQqB9Z+6h0oNXemQ8AAMftvagQh6g8/3nX24iskQjxJn+/svW2snj+DH2stjHlnbrvDWrPUNvNja29ie1BWcffbk/HUlFwjFgkSj62Z9seKdOnZdTePuG4Crx23wiuMxR3siPBFDc/BFW6NtCCMFNBOWZsQVRk2B/Q6ixr5pdoiBfYyqJrERVVUdiBGcqrUSSw+qcqR7sAVU5ZWLHASkGwc+UqdcbDBzYAp9A3zrd3mmEuIexDxD7gGlmkspA8WnHiChJEYiZYYgdsgDFpJ7smSqYCEAVkIuwCaIlGIxnGJi0Sfw7FrZA0ZgoZ6/F2CyxKDIRModasjM+Lsx1KenBfUGU3j3RelGtYJRw39j9Ny1xX3A9Bv3ybkphvAHv4hEh6PLfC4AAAAASUVORK5CYII=',
+      'searchUrl': 'https://nebulance.io/torrents.php?action=show&showid=%tvmazeid%',
+      'loggedOutRegex': /Cloudflare|Ray ID|have cookies disabled|BpdhTfy/,
+      'matchRegex': /search did not match|are Cylons aboard/,
+      'seedingRegex': /icon_disk_seed/,
+      'TV': true},
+  {   'name': 'NBL-Title',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAHlBMVEUAAABGbbFQeMAuUXw1XKJagcogP1lljddtl994oOzaQiabAAAAAXRSTlMAQObYZgAAATxJREFUKM9VjLFuwjAYhM9uLeiGkyhzE6J0NTJipoqVGQqB9Z+6h0oNXemQ8AAMftvagQh6g8/3nX24iskQjxJn+/svW2snj+DH2stjHlnbrvDWrPUNvNja29ie1BWcffbk/HUlFwjFgkSj62Z9seKdOnZdTePuG4Crx23wiuMxR3siPBFDc/BFW6NtCCMFNBOWZsQVRk2B/Q6ixr5pdoiBfYyqJrERVVUdiBGcqrUSSw+qcqR7sAVU5ZWLHASkGwc+UqdcbDBzYAp9A3zrd3mmEuIexDxD7gGlmkspA8WnHiChJEYiZYYgdsgDFpJ7smSqYCEAVkIuwCaIlGIxnGJi0Sfw7FrZA0ZgoZ6/F2CyxKDIRModasjM+Lsx1KenBfUGU3j3RelGtYJRw39j9Ny1xX3A9Bv3ybkphvAHv4hEh6PLfC4AAAAASUVORK5CYII=',
       'searchUrl': 'https://nebulance.io/torrents.php?order_by=time&order_way=desc&searchtext=%search_string%&search_type=0&taglist=&tags_type=0',
       'loggedOutRegex': /Cloudflare|Ray ID|have cookies disabled|BpdhTfy/,
       'matchRegex': /search did not match|are Cylons aboard/,
@@ -3458,7 +3467,7 @@ var private_sites = [
       'TV': true},
   {   'name': 'NBL-Req',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAHlBMVEUAAABGbbFQeMAuUXw1XKJagcogP1lljddtl994oOzaQiabAAAAAXRSTlMAQObYZgAAATxJREFUKM9VjLFuwjAYhM9uLeiGkyhzE6J0NTJipoqVGQqB9Z+6h0oNXemQ8AAMftvagQh6g8/3nX24iskQjxJn+/svW2snj+DH2stjHlnbrvDWrPUNvNja29ie1BWcffbk/HUlFwjFgkSj62Z9seKdOnZdTePuG4Crx23wiuMxR3siPBFDc/BFW6NtCCMFNBOWZsQVRk2B/Q6ixr5pdoiBfYyqJrERVVUdiBGcqrUSSw+qcqR7sAVU5ZWLHASkGwc+UqdcbDBzYAp9A3zrd3mmEuIexDxD7gGlmkspA8WnHiChJEYiZYYgdsgDFpJ7smSqYCEAVkIuwCaIlGIxnGJi0Sfw7FrZA0ZgoZ6/F2CyxKDIRModasjM+Lsx1KenBfUGU3j3RelGtYJRw39j9Ny1xX3A9Bv3ybkphvAHv4hEh6PLfC4AAAAASUVORK5CYII=',
-      'searchUrl': 'https://nebulance.io/requests.php?type=&submit=true&search=%search_string_orig%',
+      'searchUrl': 'https://nebulance.io/requests.php?action=view&id=%tvmazeid%',
       'loggedOutRegex': /Cloudflare|Ray ID|have cookies disabled|BpdhTfy/,
       'matchRegex': /No requests/,
       'TV': true},
@@ -3493,21 +3502,6 @@ var private_sites = [
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAyVBMVEVZWmBaW2BYWV9ZWWBPT19MTGYAAABYWmBYWWBYWGBXWmBWV19ZW15aW2H6+vrMzM74+PhbXGLFxcdeX2VfYGbFxsjy8vJjZGr29vfw8PFpanDs7Ozp6eqOj5NmZ2y7vL62trn09PS/v8F0dXrS0tOmp6uZmp6DhIjk5eXIyMrBwcO5ubyur7KAgIRwcXbh4eLY2NrX19izs7ajpKeSkpaLjJB8fIJtbnPm5ufc3N2Vlprt7e6dnaGHh4x4eX7U1NbOztDExMaztLaeuBsGAAAADXRSTlP2+caUEAoAycFhXFZRxmjojwAAAdpJREFUSMft1lmzmjAYxvHoUc+axzeCLAooqLiC+3qWLt//QzVUxuR02hm4a2f6v8rA+7vIRTJhjfrLA+OFYtXneoPV7xgvXOWuxl4YLxF7Yg+8VFXGygE5X7L/oDAwBP9ThpklB3Rw3CyOXLXfbv18Otn2o9lsFkXf41Qo0CcadhT4RjTlWXbPc5AXLt8UaAIUBTfQBppcFqzxqZ6pATi5UCCYAvBa/ax50wXCraEBUNv+DC4WMB3YpiEzg/ESdD4q4BBoY+rAjEArbWe+C/IVWA8JoRQKBCvQSChgr4C5Aq3BGXDmhgKdE8Id15rJzxrg6YngjAwFPFi+DnrAUAf8Y0VwR6I4EMkJsKQoCGTJKyGMRXHAx0tCN76CYAkn5iohp9q/ArHvAq73E9hfQT1TgcEEGOng2s6CLANiQXD3Bs+z+w6sgw7yfC8H/GMCuPPd+1j2Hk8d0Mz+DRCxmwNxIYDcbtZrCKB74Dq4NZI/r+fh0pUkj5xJcjsPm/V6oYB4m0z219Vh8cVzLcuSwOkd+Q0EnU7ANZGmIl8anXQgmxPofChxaxgLF7B8ozDg5q7VakWJKApktsz8m6/Kfx2wsvPVcuCePVd4iSqP5R8njdpTtSBh94+1xg9A740rqUF6CQAAAABJRU5ErkJggg==',
       'searchUrl': 'https://nordicq.org/requests?unfilled=1&imdbId=%nott%',
       'loggedOutRegex': /Cloudflare|Ray ID|Service Unavailable|Forgot Your Password|Forgot your password|forgot-password/,
-      'matchRegex': /fa-circle text-red/,
-      'positiveMatch': true,
-      'both': true},
-  {   'name': 'NTELogo',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAACVBMVEUAAAD///8AAABzxoNxAAAAAXRSTlMAQObYZgAAALpJREFUKM990rENxSAMBNCIMqNkH6dgBKZgifRpkOCm/IdtPogiViTy4Nxgju86gTr+A1iv4+qAA1p5dMzchSaSAE89ImK5wANW1NzJg9jkVlwQ6UnUjsYIiiQQKB3ccaQSwaZ8BMYTO0QUXAzvcXKxLxHtA6ybiH80Q+mIK1JZgMfh/RPNoWv5RNqBBYGwQsczkIlisZs4BiL03gxJAQOq3fXEnMI2H59cBNaZVkUw5P0d7C+ER+zY6wdFUso28xDDuwAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://ntelogo.org/torrents?imdbId=%nott%',
-      'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
-      'matchRegex': /torrents\/download|torrent-search--poster__poster/,
-      'seedingRegex': /fa-arrow-circle-up|torrent-activity-indicator--seeding/,
-      'positiveMatch': true,
-      'both': true},
-  {   'name': 'NTELogo-Req',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAACVBMVEUAAAD///8AAABzxoNxAAAAAXRSTlMAQObYZgAAALpJREFUKM990rENxSAMBNCIMqNkH6dgBKZgifRpkOCm/IdtPogiViTy4Nxgju86gTr+A1iv4+qAA1p5dMzchSaSAE89ImK5wANW1NzJg9jkVlwQ6UnUjsYIiiQQKB3ccaQSwaZ8BMYTO0QUXAzvcXKxLxHtA6ybiH80Q+mIK1JZgMfh/RPNoWv5RNqBBYGwQsczkIlisZs4BiL03gxJAQOq3fXEnMI2H59cBNaZVkUw5P0d7C+ER+zY6wdFUso28xDDuwAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://ntelogo.org/requests?unfilled=1&tmdbId=%tmdbid%',
-      'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
       'matchRegex': /fa-circle text-red/,
       'positiveMatch': true,
       'both': true},
@@ -3840,6 +3834,21 @@ var private_sites = [
       'positiveMatch': true,
       'rateLimit': 8000,
       'TV': true},
+  {   'name': 'STC',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAVFBMVEUAAAAzT102UV5BWmdGXmozT10sRFA4Ul4wTVsoPkng3t4hND3s7OzWUEJFW2SMlZfTzMtynrR3Tk+lpKPDgnzab2RjdHnfm5RfSE24t7ekS0WWSEMDyEZAAAAACHRSTlMA2KJAJ/TldjaraAQAAAGFSURBVDjLfZPZdoYgDIQFN4ISrOD+/u/ZMVCp/c/pHK+cL5mwVUVNr1VrTKt031SfqrUyj5Su/9iNRi37grS6eZVLNbMx+/5DqPrlZ83OzTcqOfVvn9fsC8Evornr/cTiJyJLpTn0k++yZI4Vf7QEtCbrdC56H507Cb49MGktDcqA8QsCsZPhcC9a5wkkJGzR34CPWyB6puizj56jDQJM1vKQib4k+HEcDw8/WGvXIRHIULIt0AHAHt6HCUAYMqGqVhYETQCAwIaOASK/mrYyWQxAiATQTdyF/wGSgggcw2cEwR2IqMWQ3q7Y6DkBW0zAfNdDXaXRgcO6u00aLIsAm9tTB502is35AFMCLiLDRH3eagCL/dVhwYGBoA4HrjPgZIgETE4AJDzHfbmUEWNKQATUyZ3S+awlfYtY6LTgWkmDcuUAXOxDiDEEz+i3w1dNubS7O4fBMM8zM4Y/AUhAIa4hifBBV/YLQQ9AIrn0r6dHL7/Tzcfj7cTPdikvanrVift6/t9n4yQPvLCrYQAAAABJRU5ErkJggg==',
+      'searchUrl': 'https://skipthecommercials.xyz/torrents?imdbId=%nott%',
+      'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
+      'seedingRegex': /fa-arrow-circle-up|torrent-activity-indicator--seeding/,
+      'matchRegex': /torrents\/download|torrent-search--poster__poster/,
+      'positiveMatch': true,
+      'both': true},
+  {   'name': 'STC-Req',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAVFBMVEUAAAAzT102UV5BWmdGXmozT10sRFA4Ul4wTVsoPkng3t4hND3s7OzWUEJFW2SMlZfTzMtynrR3Tk+lpKPDgnzab2RjdHnfm5RfSE24t7ekS0WWSEMDyEZAAAAACHRSTlMA2KJAJ/TldjaraAQAAAGFSURBVDjLfZPZdoYgDIQFN4ISrOD+/u/ZMVCp/c/pHK+cL5mwVUVNr1VrTKt031SfqrUyj5Su/9iNRi37grS6eZVLNbMx+/5DqPrlZ83OzTcqOfVvn9fsC8Evornr/cTiJyJLpTn0k++yZI4Vf7QEtCbrdC56H507Cb49MGktDcqA8QsCsZPhcC9a5wkkJGzR34CPWyB6puizj56jDQJM1vKQib4k+HEcDw8/WGvXIRHIULIt0AHAHt6HCUAYMqGqVhYETQCAwIaOASK/mrYyWQxAiATQTdyF/wGSgggcw2cEwR2IqMWQ3q7Y6DkBW0zAfNdDXaXRgcO6u00aLIsAm9tTB502is35AFMCLiLDRH3eagCL/dVhwYGBoA4HrjPgZIgETE4AJDzHfbmUEWNKQATUyZ3S+awlfYtY6LTgWkmDcuUAXOxDiDEEz+i3w1dNubS7O4fBMM8zM4Y/AUhAIa4hifBBV/YLQQ9AIrn0r6dHL7/Tzcfj7cTPdikvanrVift6/t9n4yQPvLCrYQAAAABJRU5ErkJggg==',
+      'searchUrl': 'https://skipthecommercials.xyz/requests?unfilled=1&tmdbId=%tmdbid%',
+      'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
+      'matchRegex': /fa-circle text-red|request-status--unfilled/,
+      'positiveMatch': true,
+      'both': true},
   {   'name': 'Swarmazon',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEX+/v79/fz8+/qMzTPb7sL6/Pf1+e79/fv8/frx9+ag01ePzTiKyTCIySyCxCO/4Y6l1mGj1FyDxyTy+Ofp89nf78fW67nJ5KDC4pSk1WGXz0mTzUCRyT33+vL3+fHx9+nu9uLk8NLb7cDW67fO56r1+PPx9+jt9N/r89vO6auy2nmr2Guo1med0lKYz0etozJCAAAApElEQVQY00WQ1xKDIBBFYSNFEMESu8aWXv7/84IxA+fxzN27s4v+YAtyYLJWuuwBOxGkxqiSMyeKjkBScT9UtJx5gRf97AhLhF4J21wWv82DgDYinoDZfUQ0J8AAfd1S4AhuxT3azFCn5TJhRNVBStVchlpJKdMchXGIMRWfpB2BkuhoK0OEgL7ECFlHrfglYOe8JaiKDh7bAdc5cMw5oP1s/4MvGR0J/2LNcS8AAAAASUVORK5CYII=',
       'searchUrl': 'https://swarmazon.club/en/search/search.php?category=1&query=%search_string_orig%',
@@ -3890,17 +3899,6 @@ var private_sites = [
       'searchUrl': 'https://theempire.click/browse.php?incldead=0&country=&nonboolean=1&search=%tt%',
       'loggedOutRegex': /404 - Not Found|You need cookies enabled/,
       'matchRegex': /Try again with a refined search string/,
-      'TV': true},
-  {   'name': 'TeRaCoD',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAgMAAABinRfyAAAADFBMVEUAAAAAAAAeAP//AABsqGZhAAAAAXRSTlMAQObYZgAAAC5JREFUCNdjQAcBrAwMjEukHMAEmAsBjAwMQDEHRrDYAQYGEfEPDAysAR/QtAMA9NAG4eqQhoIAAAAASUVORK5CYII=',
-      'searchUrl': 'https://teracod.net/browse.php?search=%search_string_orig%+%year%&cat=0&genre=0&incldead=0&blah=0',
-      'loggedOutRegex': /Cloudflare|Ray ID|Nem vagy bejelentkezve/,
-      'matchRegex': /Nincs találat/},
-  {   'name': 'TeRaCoD',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAgMAAABinRfyAAAADFBMVEUAAAAAAAAeAP//AABsqGZhAAAAAXRSTlMAQObYZgAAAC5JREFUCNdjQAcBrAwMjEukHMAEmAsBjAwMQDEHRrDYAQYGEfEPDAysAR/QtAMA9NAG4eqQhoIAAAAASUVORK5CYII=',
-      'searchUrl': 'https://teracod.net/browse.php?search=%search_string_orig%&c12=1&c13=1&c37=1&c38=1&c39=1&c40=1&genre=0&incldead=0&blah=0',
-      'loggedOutRegex': /Cloudflare|Ray ID|Nem vagy bejelentkezve/,
-      'matchRegex': /Nincs találat/,
       'TV': true},
   {   'name': 'TG',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAPFBMVEX/AAAAAAAmAAAWAAD4AADYAAC3AADvAAC7AACtAABJAADHAABxAAALAADxAAClAABfAABcAABWAAA9AADezyt1AAAAXUlEQVQY05WORxKAIBAEB5AlKMb//9WxllrxaB8IvRHOgOIJfzzxouG/QmpwLpyxC6NFEyGnzKTdROEt21CSgOlhGDMP+wZmfETVHjAhnCJrXEyAT+VCp3DT5o+MG7P/AcyxUSJwAAAAAElFTkSuQmCC',
@@ -3995,16 +3993,16 @@ var private_sites = [
       'matchRegex': /Try again with a refined search string/,
       'both': true},
   {   'name': 'Toca Share',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAACVBMVEUAAAD///8AAABzxoNxAAAAAXRSTlMAQObYZgAAALpJREFUKM990rENxSAMBNCIMqNkH6dgBKZgifRpkOCm/IdtPogiViTy4Nxgju86gTr+A1iv4+qAA1p5dMzchSaSAE89ImK5wANW1NzJg9jkVlwQ6UnUjsYIiiQQKB3ccaQSwaZ8BMYTO0QUXAzvcXKxLxHtA6ybiH80Q+mIK1JZgMfh/RPNoWv5RNqBBYGwQsczkIlisZs4BiL03gxJAQOq3fXEnMI2H59cBNaZVkUw5P0d7C+ER+zY6wdFUso28xDDuwAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://tocashare.com/torrents?imdbId=%nott%',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAAYDwqwWhk4JBdLOSyKOwrNfjjupFj+ghTpYAV0XEaReWPy8Oza1tO/trKkmY/y8AlIAAAAAXRSTlMAQObYZgAAA8RJREFUSMfN1UtoE0EYB/A96EVTy9fNKupBMu2uVU/rbMUWRWJXxPqAbhnJ4kVT3YAnX+yA3uJr9+DB1cCspwarglaoqIiKGs9KqfeqVTx5qldR8JuEZqdoPYp/Epjk+2UeX4ZE+2/SmB+8fT/TmB8q9Y4Dmkzu4zPXdYdeTWsyX6YzsGxvkz2i1HEl+Slfjk9mYIkzi/WblFK3lRea1umOZWB5fu/MFNbbwH059cjNZvg6Y7uODQC4QiuDUk7dnwfvBorU7iOkB1pgyCr3UNcZ39/eo07BEFEUHdVlfWeEOU4dmq1RBxBxjaVRN07hiJh4ghdgbbbJFeOr424AvVTV3cE90TDghOHArJals/ciDG0sGqLgDorz+Xs90HX5sKZkqShs4Ty0Sxd0I6Kc8zPQe0UFn2O9wo/fO9p1yfMvrjp7j/PhrZdV8PTiSh5C/raO+7/GYeAOP911qZHVc3vOb+FHYN/3ukjExpP6xDN+yoiUTXb0X91dqds7HnYLu3ToAd17k4d6NKccs//abl7Ubb07dbZuquMAwSUFdK4+jzMAzY+mIt10BAc8NOJJ5ds0cJOjACtvJSK+cRoH/GxXdUwFYk0Y2nrQXxNx9YmNZz659YIClkFv4Q4PK6d9JmJxO6xwXhTdClgC/dV8hZ/bWe1Lq6XqE84fro7pvgy8A13Udt1l4pqxoWZE5PndXdF150AGvgFsjhIiEkb9ZNiP0g1RlbpDGSgCBS9NEy8YYVaZeiJKhvHeNdqNBKBUZ4xZwTGvwss4Gsnj1ZprN1KCXcwLmuE8LJNRB8Fkuw0SOKRVrwQcc0Re7bGsDRJYKI6tDyqmBAUJ9ilAR2BaAfF4UD7IgxbYvhCQMiPEJCQwrQov4B6oCoDmiYVVwgIrsMJKgbqDGVgugYEf9wgpewHBnRZ0SrNer5CgD4uM4QLEwrOMSjCmNArszcQMyiYWvRDBUQkmlVYDeMQ8WDYPBgEiPC8gmFW/LB3XZx5hchcoygic7N6/RsCam5SCBAhsSncoV04CrLaQ1QQ63ZaBnI1AVlExTwKC78xpWT4B9EmBoBUEazQlnRKgMBE1YwJgm5Q8AINhPHw0QQ/kpxeAFfY49U0i66ZvJuxQcUJbmKmOm721mGFGSknEZj9ov6VTJNFIE8Qi+/lRV/HNFNtDwU/SE38CHT5LQcav+RlQ8/ix2QTGJq/xR5DDdgHF5zr1v2RhM2ygNmAPF0ldzkABnMXANxhA4MLAYmC58x7Bj8GJxf/8ckVKp3PaX/LGva/9PXjCf55fFCdYw4KXh/sAAAAASUVORK5CYII=',
+      'searchUrl': 'https://tocashare.biz/torrents?imdbId=%nott%',
       'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
       'matchRegex': /torrents\/download|torrent-search--poster__poster/,
       'seedingRegex': /fa-arrow-circle-up|torrent-activity-indicator--seeding/,
       'positiveMatch': true,
       'both': true},
   {   'name': 'Toca Share-Req',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAgMAAAAqbBEUAAAACVBMVEUAAAD///8AAABzxoNxAAAAAXRSTlMAQObYZgAAALpJREFUKM990rENxSAMBNCIMqNkH6dgBKZgifRpkOCm/IdtPogiViTy4Nxgju86gTr+A1iv4+qAA1p5dMzchSaSAE89ImK5wANW1NzJg9jkVlwQ6UnUjsYIiiQQKB3ccaQSwaZ8BMYTO0QUXAzvcXKxLxHtA6ybiH80Q+mIK1JZgMfh/RPNoWv5RNqBBYGwQsczkIlisZs4BiL03gxJAQOq3fXEnMI2H59cBNaZVkUw5P0d7C+ER+zY6wdFUso28xDDuwAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://tocashare.com/requests?unfilled=1&tmdbId=%tmdbid%',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAAYDwqwWhk4JBdLOSyKOwrNfjjupFj+ghTpYAV0XEaReWPy8Oza1tO/trKkmY/y8AlIAAAAAXRSTlMAQObYZgAAA8RJREFUSMfN1UtoE0EYB/A96EVTy9fNKupBMu2uVU/rbMUWRWJXxPqAbhnJ4kVT3YAnX+yA3uJr9+DB1cCspwarglaoqIiKGs9KqfeqVTx5qldR8JuEZqdoPYp/Epjk+2UeX4ZE+2/SmB+8fT/TmB8q9Y4Dmkzu4zPXdYdeTWsyX6YzsGxvkz2i1HEl+Slfjk9mYIkzi/WblFK3lRea1umOZWB5fu/MFNbbwH059cjNZvg6Y7uODQC4QiuDUk7dnwfvBorU7iOkB1pgyCr3UNcZ39/eo07BEFEUHdVlfWeEOU4dmq1RBxBxjaVRN07hiJh4ghdgbbbJFeOr424AvVTV3cE90TDghOHArJals/ciDG0sGqLgDorz+Xs90HX5sKZkqShs4Ty0Sxd0I6Kc8zPQe0UFn2O9wo/fO9p1yfMvrjp7j/PhrZdV8PTiSh5C/raO+7/GYeAOP911qZHVc3vOb+FHYN/3ukjExpP6xDN+yoiUTXb0X91dqds7HnYLu3ToAd17k4d6NKccs//abl7Ubb07dbZuquMAwSUFdK4+jzMAzY+mIt10BAc8NOJJ5ds0cJOjACtvJSK+cRoH/GxXdUwFYk0Y2nrQXxNx9YmNZz659YIClkFv4Q4PK6d9JmJxO6xwXhTdClgC/dV8hZ/bWe1Lq6XqE84fro7pvgy8A13Udt1l4pqxoWZE5PndXdF150AGvgFsjhIiEkb9ZNiP0g1RlbpDGSgCBS9NEy8YYVaZeiJKhvHeNdqNBKBUZ4xZwTGvwss4Gsnj1ZprN1KCXcwLmuE8LJNRB8Fkuw0SOKRVrwQcc0Re7bGsDRJYKI6tDyqmBAUJ9ilAR2BaAfF4UD7IgxbYvhCQMiPEJCQwrQov4B6oCoDmiYVVwgIrsMJKgbqDGVgugYEf9wgpewHBnRZ0SrNer5CgD4uM4QLEwrOMSjCmNArszcQMyiYWvRDBUQkmlVYDeMQ8WDYPBgEiPC8gmFW/LB3XZx5hchcoygic7N6/RsCam5SCBAhsSncoV04CrLaQ1QQ63ZaBnI1AVlExTwKC78xpWT4B9EmBoBUEazQlnRKgMBE1YwJgm5Q8AINhPHw0QQ/kpxeAFfY49U0i66ZvJuxQcUJbmKmOm721mGFGSknEZj9ov6VTJNFIE8Qi+/lRV/HNFNtDwU/SE38CHT5LQcav+RlQ8/ix2QTGJq/xR5DDdgHF5zr1v2RhM2ygNmAPF0ldzkABnMXANxhA4MLAYmC58x7Bj8GJxf/8ckVKp3PaX/LGva/9PXjCf55fFCdYw4KXh/sAAAAASUVORK5CYII=',
+      'searchUrl': 'https://tocashare.biz/requests?unfilled=1&tmdbId=%tmdbid%',
       'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
       'matchRegex': /fa-circle text-red/,
       'positiveMatch': true,
@@ -4129,18 +4127,6 @@ var private_sites = [
       'matchRegex': /Nothing found|<strong>Yes</,
       'rateLimit': 200,
       'TV': true},
-  {   'name': 'UHDB',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAABuVBMVEWJGFYAAAAcWKCTqMobVp+JGFXGm7AlYKW3cgC4cgAbWqfFgACybABQN4Rxb1WoTjK8ewDDdwCLpMhnhLPBk6oeU5mud5OfTnqDIVWQIWAaX7AcVZyNGmaGGVQcVJyFGFMiYKaRHl9ua1OkSjDCdAC7eQAaV6CJGFYiWp+JHlkhVpuGHFaLF1iLGmRxbVOmTDEbXaWHGFbEhQD///80crOeJm2pw+A2dLQkZ62gLnG/fQD//PkncL8fYaehMXOdLW98fFmyWjjHiwDS3uynxevp1eHmz9zTo79OgLlBe7ctbrIqbbEsa663i6CuepLqzozMo4WmPXueKXrmxXicJXeaJ2qZH2aRHGDDhAzFhwDNhgC1awD5/P747vT06O7P3OvG1urS2+ijwN2evNymvdfWqtPcydLUpcrp2MTr1sOMoMM1ecOLn8Isc8DRnr4ia7x0j7rQnbggaLc/ebY0c7Qtb7PJkbEhZawpaKu6j6R8iZuvdpfkyYWtS4Xrx4GiNYG2b3+VH2+RGmuXJGaAgmORFV13eFiJCFJ5dVHMnUK0YELTmkGvVjasUi/JkAjQiwjOiADKgQDJfgA+ST3aAAAAMnRSTlPxAPHx+Pjx8fGDSRsTBfn38/Px8fHx8fHx78/Lycm/va2pqaeRj42Jg4FjY0dDKysZFVYu278AAAEESURBVBjTY5BT4zLgZQQDXkMddXkGFosKdiklFU5OVWUZyeYwVgYmbxMTm7aJVlZGPSGWlqYMQAFzExuHKCMjJ8cQe3ugAHuJiXl2S7+RUV9XfWCgHQODULKFZ4JZsJVVcJ6rsXGsOAOzmYWns4t/RIR/umulX5oIA3NSeXF8irG1tXGhm317GRtQhZeHs1lmQECGu1utqTsbg7BxjHGiS110dE1qnLG1sRiDaEFWjkdVt5FRZ0O1r6+fBAOTra1tfsekyEij3qbw8Fagw0rNzXMdJoAcFmRnB3KplwnMpUFgp7NY+PgU8QlycAjwN4aGAj0nraChxaXHzcPDra+rrakoCwCO2j6ehmZXMwAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://uhdbits.org/torrents.php?action=advanced&groupname=%tt%',
-      'loggedOutRegex': /Lost your password/,
-      'matchRegex': /Your search did not match anything/,
-      'both': true},
-  {   'name': 'UHDB-Req',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAABuVBMVEWJGFYAAAAcWKCTqMobVp+JGFXGm7AlYKW3cgC4cgAbWqfFgACybABQN4Rxb1WoTjK8ewDDdwCLpMhnhLPBk6oeU5mud5OfTnqDIVWQIWAaX7AcVZyNGmaGGVQcVJyFGFMiYKaRHl9ua1OkSjDCdAC7eQAaV6CJGFYiWp+JHlkhVpuGHFaLF1iLGmRxbVOmTDEbXaWHGFbEhQD///80crOeJm2pw+A2dLQkZ62gLnG/fQD//PkncL8fYaehMXOdLW98fFmyWjjHiwDS3uynxevp1eHmz9zTo79OgLlBe7ctbrIqbbEsa663i6CuepLqzozMo4WmPXueKXrmxXicJXeaJ2qZH2aRHGDDhAzFhwDNhgC1awD5/P747vT06O7P3OvG1urS2+ijwN2evNymvdfWqtPcydLUpcrp2MTr1sOMoMM1ecOLn8Isc8DRnr4ia7x0j7rQnbggaLc/ebY0c7Qtb7PJkbEhZawpaKu6j6R8iZuvdpfkyYWtS4Xrx4GiNYG2b3+VH2+RGmuXJGaAgmORFV13eFiJCFJ5dVHMnUK0YELTmkGvVjasUi/JkAjQiwjOiADKgQDJfgA+ST3aAAAAMnRSTlPxAPHx+Pjx8fGDSRsTBfn38/Px8fHx8fHx78/Lycm/va2pqaeRj42Jg4FjY0dDKysZFVYu278AAAEESURBVBjTY5BT4zLgZQQDXkMddXkGFosKdiklFU5OVWUZyeYwVgYmbxMTm7aJVlZGPSGWlqYMQAFzExuHKCMjJ8cQe3ugAHuJiXl2S7+RUV9XfWCgHQODULKFZ4JZsJVVcJ6rsXGsOAOzmYWns4t/RIR/umulX5oIA3NSeXF8irG1tXGhm317GRtQhZeHs1lmQECGu1utqTsbg7BxjHGiS110dE1qnLG1sRiDaEFWjkdVt5FRZ0O1r6+fBAOTra1tfsekyEij3qbw8Fagw0rNzXMdJoAcFmRnB3KplwnMpUFgp7NY+PgU8QlycAjwN4aGAj0nraChxaXHzcPDra+rrakoCwCO2j6ehmZXMwAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://uhdbits.org/requests.php?submit=true&search=%search_string_orig%&showall=on&filter_cat[1]=1&filter_cat[3]=1',
-      'loggedOutRegex': /Lost your password/,
-      'matchRegex': /Nothing found/,
-      'both': true},
   {   'name': 'ULCX',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAGFBMVEUCAgL////39/fm5uZwcHBKSkoyMjKgoKDkmP8gAAAAWElEQVQI12MAAvYCBghwUoHQLIKCDmCGo5KSCFhAKNhUESTErspsEARRzmwAJPAy0tKYFNLSGBiCBQVDXAUFTRkUgUSwYLkwgyAYlAoyOENYJgwsSmDgAADO1wwnzE+V3gAAAABJRU5ErkJggg==',
       'searchUrl': 'https://upload.cx/torrents?imdbId=%nott%',
@@ -4211,21 +4197,6 @@ var private_sites = [
       'searchUrl': 'https://www.xspeeds.eu/browse.php?do=search&keywords=%search_string%&search_type=t_name&category=0&include_dead_torrents=yes',
       'loggedOutRegex': /Forget your password/,
       'matchRegex': /<b>Nothing Found<\/b>/},
-  {   'name': 'Yoinked',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAAD0q7rpWW1YMC3sl6f2uMXmh5jkcYOkLP+RAAAAAXRSTlMAQObYZgAAAUNJREFUOMutkzFvgzAQhc3AzlWEzL0iutdRd2gU1jLkB0AjMRMh+vdr+16xgaRDlTfAcR/PZ+6w+ofovM2dSamYiEwoAX260AURCWnIaYcwUVF2sY/IIzy1BjzxSCvV/JyopmIhYZ5zY+zMbQmqGZRLkDIXpKiDIbQ4cIUhtFjQdAVt1BU7FXXDFuwdKLcgzc0H1nRDY6LUNuu7t9XuL2BrLbN2Nw5k+hDmP3RrQWwjHQKtD5jg1xq8uwnCkfbfRlMpDgF780rP0GQWGAxwu+3LmmeN6SSjx2i8SnJAuhkC6baAKgR5ALoboAHQmlmuhdS4CyKp4YEsldwHMbbrwYDzYG8Z88sbs1xbwjysOBABRKsPKaSEQhEPUAJ/Q3pl6LXEvwBLPXf91+CrhBVE0pZe5oeFoNii4+lytGmsA/lz/nj9AO22bBNUoVzlAAAAAElFTkSuQmCC',
-      'searchUrl': 'https://yoinked.org/torrents?imdbId=%nott%',
-      'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
-      'matchRegex': /torrents\/download|torrent-search--poster__poster/,
-      'seedingRegex': /fa-arrow-circle-up|torrent-activity-indicator--seeding/,
-      'positiveMatch': true,
-      'both': true},
-  {   'name': 'Yoinked-Req',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAAD0q7rpWW1YMC3sl6f2uMXmh5jkcYOkLP+RAAAAAXRSTlMAQObYZgAAAUNJREFUOMutkzFvgzAQhc3AzlWEzL0iutdRd2gU1jLkB0AjMRMh+vdr+16xgaRDlTfAcR/PZ+6w+ofovM2dSamYiEwoAX260AURCWnIaYcwUVF2sY/IIzy1BjzxSCvV/JyopmIhYZ5zY+zMbQmqGZRLkDIXpKiDIbQ4cIUhtFjQdAVt1BU7FXXDFuwdKLcgzc0H1nRDY6LUNuu7t9XuL2BrLbN2Nw5k+hDmP3RrQWwjHQKtD5jg1xq8uwnCkfbfRlMpDgF780rP0GQWGAxwu+3LmmeN6SSjx2i8SnJAuhkC6baAKgR5ALoboAHQmlmuhdS4CyKp4YEsldwHMbbrwYDzYG8Z88sbs1xbwjysOBABRKsPKaSEQhEPUAJ/Q3pl6LXEvwBLPXf91+CrhBVE0pZe5oeFoNii4+lytGmsA/lz/nj9AO22bBNUoVzlAAAAAElFTkSuQmCC',
-      'searchUrl': 'https://yoinked.org/requests?unfilled=1&tmdbId=%tmdbid%',
-      'loggedOutRegex': /Cloudflare|Ray ID|Forgot Your Password|Forgot your password/,
-      'matchRegex': /fa-circle text-red/,
-      'positiveMatch': true,
-      'both': true},
   {   'name': 'Yu-Scene',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAAKCxnyBwhxBhSwBxJd+PsWLUo/zuYIiN46obvq9PQHU5g2XnLtLETle4iRnaRqUG26AAAAAXRSTlMAQObYZgAAA0RJREFUSMfd1M1r1EAYBvABLVX08polohas0z15ELIJIohgk7lWvIxxqyDxY61WlD3UtSCeFEfw4Iq1rngR/IAB9SK2ZU+rtkqpCm1PYgpST4VWvHgo0vWdJNvOLvkH9DkNmd/O+2wSQv6RbKyo3InWJS2rF3kcbcn9xAxGIF9QGVfL44W1AKZCoqsmLs2zhwlpKwImgNV8TkC9Xv/VoUBtZ72+YsGFSpTf0JOAOSmfwQAhPkxKOQ9feJTeeXATkPsqX8E4rmBZvrAuyRicyCbAN0/SBRlsPdxWNKWcMXtl/C/uNQCvnaa7JZbACnjAefn0gVB53QBtZaB7VAkfzssf5rK8IqJcb4D2I+BSVUJVmNkmn4sWQPKQi0oUQb7sPoMH3GYq4SrgQSYqUe7ACkNcCJdmXUqpAkkJA0s8Btgun2ATcZ1mPQePWANYgr38CTC5NGPyo+JtFpIgSEo4bGEpgJUlrwPBdHcrGIAMO7RU61gMY2AZLmOebVsN0FYzWM/i953hLIIrYhpyZL1LVRqgCIwtfrsYASHuImjJcSwRzn0KWZfpi9I1MGxGD+rAB5wRhiH+9QeixGsAYLidGsAS3oEwnKZd0CeGeH5qIkChgzLYjgK7YJ+4xTH+BBjaEe2XwbZ7QkotsEV1iKvUmqrmsdcBBDi7r1qtVEqc5yGjHVEKDNvBCgj2VlXGOC8C1WbUcIaqgDNiMcLz+oyNZQQuVvBw1t5+JQZ4sEWbcRUMBJDJAkpbnXKDlw0NVGKQ67RQOMzbXx3xL0NWKxHEgKxXAjM6hoCmAOJZgHE+Cv8quPrNbgDC7BiUUoFnk3WMeZD5IIbv6aA9BoZtq8e8rtsYHhxVoLUDgOGod8kyS4Oj71PAhQlQyIJt/Fh1NgWc6/0TKGIO8fv9aaDv4dP8o6mpqWHuFwpdKfdhx02e5FjhdBd0ak8rASLZx09fbpeRAkbx4zWM39A3hQK1MmkAd+KczDa9cxti0F+Ngvun8O1x00Dye4dSfK1TwCl80g5TN7Mbci2AISiobcZw3wODkiaQwesAdhILwO1sBgZeBi04QM+mAJpiuJSkAYdh8ChsQZqz+V20Rz0sSTEHSWsUcGmW/J/5C0x5gAjJEKFdAAAAAElFTkSuQmCC',
       'searchUrl': 'https://yu-scene.net/torrents?imdbId=%tt%',
@@ -4256,32 +4227,6 @@ var private_sites = [
       'matchRegex': /not_filled.gif/,
       'positiveMatch': true,
       'both': true},
-  {   'name': 'Zelka',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8BAMAAADI0sRBAAAALVBMVEUAAABXpv7+/v7S5/7o8/5NoP2JvPdrsP292/6jzft2o9cujPZOhMFvkLUsfdooLEduAAAAAXRSTlMAQObYZgAAAsRJREFUOMutkc1PE0EYxuekkSBxDstKjBdoTHqUaUzLsW1QvM2h1ITEUIFaIDFutF0avUihbPVCFWuLHkhMkA9jwoGQWGK4eJGPcBeIFy5K+Bt8Z3Ze9qM18cCTHrb9ze95386S88uFscXF9D/hcq1asEqV5gdWlro7ZWLzg43qp7lOTODlgh8vShVT9PljimIqHtoy7IHQn3fjpU5/bsy6ZKzuqtWm1OO8gz9iZTmRSEbt5+BCg9zLKdVy3b7tlnHgCBWZVNMH1Y08wMlURtmBx6o7qnCQI5bp8XXftu08/je53KWnaN+k3vYrsruAuGxT7bX7Zi8yxCkvjvbI0SwUj8fF4oYXx+8KfE9iOBCkCk/ao+PBfRj9hLG4TK8Xd4VisPplxNEX1FMeY6F2QlqHmGove3AAfh5z4xHEw4G4kBn7QMg4YNkey55h+BZgkFeErGaYrd+hiOdgESGzacBpZut9iJPiMENsFqQe6uMK9wOVcnh6lqwab6TObimsTSjKLGEbE2FmAY8orE8pymrCph2saI4WWB92I43U3hPAycLbBM+zCFV2btTGFYEfcS0zY1BeDWcpZkjK6fQ4IW1c67BKKTpRMpBqVwUu5tLP4VI3aLJqlWi/BRjHC9lMp6/DG1ujWt6yUrqVomeBq3hnmrmvhJBjKvQZXnWwbrGiYZqmwN8N0KE9U3bKrUiK6jS7BfgIZvJMeKTdjVPijp7tA/7Cqagvc+qUP9Qo5D6BtK7BU6K9QhuyKXDLsSG54afaLyKyTangDfK1fYnbNuzDvFk3XMwxVeHw4Wfdv4mdn7qj+Ltx9+Z7y923m8lbBPO5Uc9uLhBHT/rxwA9JcHndV31C3DlYN1xQz35Ta2P90ZrDTVqHai/fW9cNWzUGTncdgHynzgEaVKufHHoIzt/7U1+v1093ca6/4PBgZ/dwhfx//gIzPiD3ek/iZAAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://zelka.org/browse.php?search=%search_string_orig%+%year%&c42=1&c25=1&c51=1&c53=1&c46=1&c5=1&c20=1&c54=1&c35=1&c19=1&c24=1&c31=1&c28=1&incldead=1',
-      'loggedOutRegex': /Cloudflare|Ray ID|cookies enabled|активирани Бисквитки/,
-      'matchRegex': /Нищо не е намерено|No Results/},
-  {   'name': 'Zelka',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8BAMAAADI0sRBAAAALVBMVEUAAABXpv7+/v7S5/7o8/5NoP2JvPdrsP292/6jzft2o9cujPZOhMFvkLUsfdooLEduAAAAAXRSTlMAQObYZgAAAsRJREFUOMutkc1PE0EYxuekkSBxDstKjBdoTHqUaUzLsW1QvM2h1ITEUIFaIDFutF0avUihbPVCFWuLHkhMkA9jwoGQWGK4eJGPcBeIFy5K+Bt8Z3Ze9qM18cCTHrb9ze95386S88uFscXF9D/hcq1asEqV5gdWlro7ZWLzg43qp7lOTODlgh8vShVT9PljimIqHtoy7IHQn3fjpU5/bsy6ZKzuqtWm1OO8gz9iZTmRSEbt5+BCg9zLKdVy3b7tlnHgCBWZVNMH1Y08wMlURtmBx6o7qnCQI5bp8XXftu08/je53KWnaN+k3vYrsruAuGxT7bX7Zi8yxCkvjvbI0SwUj8fF4oYXx+8KfE9iOBCkCk/ao+PBfRj9hLG4TK8Xd4VisPplxNEX1FMeY6F2QlqHmGove3AAfh5z4xHEw4G4kBn7QMg4YNkey55h+BZgkFeErGaYrd+hiOdgESGzacBpZut9iJPiMENsFqQe6uMK9wOVcnh6lqwab6TObimsTSjKLGEbE2FmAY8orE8pymrCph2saI4WWB92I43U3hPAycLbBM+zCFV2btTGFYEfcS0zY1BeDWcpZkjK6fQ4IW1c67BKKTpRMpBqVwUu5tLP4VI3aLJqlWi/BRjHC9lMp6/DG1ujWt6yUrqVomeBq3hnmrmvhJBjKvQZXnWwbrGiYZqmwN8N0KE9U3bKrUiK6jS7BfgIZvJMeKTdjVPijp7tA/7Cqagvc+qUP9Qo5D6BtK7BU6K9QhuyKXDLsSG54afaLyKyTangDfK1fYnbNuzDvFk3XMwxVeHw4Wfdv4mdn7qj+Ltx9+Z7y923m8lbBPO5Uc9uLhBHT/rxwA9JcHndV31C3DlYN1xQz35Ta2P90ZrDTVqHai/fW9cNWzUGTncdgHynzgEaVKufHHoIzt/7U1+v1093ca6/4PBgZ/dwhfx//gIzPiD3ek/iZAAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://zelka.org/browse.php?search=%search_string_orig%&c42=1&c50=1&c25=1&c51=1&c7=1&c33=1&incldead=1',
-      'loggedOutRegex': /Cloudflare|Ray ID|cookies enabled|активирани Бисквитки/,
-      'matchRegex': /Нищо не е намерено|No Results/,
-      'TV': true},
-  {   'name': 'Zamunda',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8BAMAAADI0sRBAAAAJFBMVEUAAAD+YFb+/f7+1NL+6ej8cGb7pqH8i4P+v7vFTUX3QjXrMyc5evqNAAAAAXRSTlMAQObYZgAAAndJREFUOMutkDFzEkEYhrcJDGO1xYEmHTKk1o0MNZximZ14gKnAhAvEJqeBJaHCC8eNlY06l1QU0UlsTOVg/pzf7t7ectw5Y+HT7T37vt93i/4fWTZi7G8y07T7ru/Z6Rd67adFAel1ktHhYVFRmic8g6hm3Q+F1RzFVz7VRvY3V3W7uM72Sv2Gqn5s2xfJ+j1V2cW4EF4tnyTCDQy0avJgKz1SAx3M+RCfnn2nJmNB2FXaDbtroS4rLXkmdVN1P5danbfFcplXKv0Ep7RvuEp3Q/0mPNtCE6WduK7NxG+RHVMuTuPabHD9EDRHLq5/vGSWYXh2jxCha424Ns066I1Ii8V1eZ3sNBHKvSdhezemS/CZrei6o/RpyeRhQgYIHYMmQtNImyaEgY+gx0TGX2LFISxS53qK0DkjPE7MF8oa/DIJ9aTlCq91AawIV6cdNLEO1nRbWMDnaTquEh/GV1T3BViBzdM4T+bWyCUqnVe2Yh8j9BYbLjxIk0Tp1khqT2o8nlFs9KsUKw5EmLFzhB5c47zvObjtad3mes7Ya3jUa0j6Hi74Whd42GLsEeg7GFz1HcN3cITrkp5lse8IoTvK4zPc19pwiWcB30BfUoj7FTzu6nK/6hgWpZ9AT/jMcdUprOohBvZ3QQ8MXtefYo3Rw5wtBOQWInCEE9xwnYHdgBZN6J+Ic6XE2oVNvpl4tzQM0c0fhqb6X0hyZaSFt2S3fNckSxSSuUwPKwbJOL3poCgeTdfhL0iT+x33dJ9P1pwt6GqWLk+0E/ULK7IWvY+qtTdoGN1cftVC+eAWLlhw5cdSZePzg1vgfhl0UCqZsyAIPo/Qv/MHahH8P2RkZ8MAAAAASUVORK5CYII=',
-      'searchUrl': 'https://zamunda.net/browse.php?search=%search_string_orig%+%year%&c5=1&c19=1&c20=1&c24=1&c25=1&c28=1&c31=1&c35=1&c42=1&c46=1&incldead=1',
-      'loggedOutRegex': /Cloudflare|Ray ID|cookies enabled|активирани Бисквитки|502: Bad gateway|restricted the access/,
-      'matchRegex': /Съжалявам нищо не е намерено|No Results/},
-  {   'name': 'Zamunda',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8BAMAAADI0sRBAAAAJFBMVEUAAAD+YFb+/f7+1NL+6ej8cGb7pqH8i4P+v7vFTUX3QjXrMyc5evqNAAAAAXRSTlMAQObYZgAAAndJREFUOMutkDFzEkEYhrcJDGO1xYEmHTKk1o0MNZximZ14gKnAhAvEJqeBJaHCC8eNlY06l1QU0UlsTOVg/pzf7t7ectw5Y+HT7T37vt93i/4fWTZi7G8y07T7ru/Z6Rd67adFAel1ktHhYVFRmic8g6hm3Q+F1RzFVz7VRvY3V3W7uM72Sv2Gqn5s2xfJ+j1V2cW4EF4tnyTCDQy0avJgKz1SAx3M+RCfnn2nJmNB2FXaDbtroS4rLXkmdVN1P5danbfFcplXKv0Ep7RvuEp3Q/0mPNtCE6WduK7NxG+RHVMuTuPabHD9EDRHLq5/vGSWYXh2jxCha424Ns066I1Ii8V1eZ3sNBHKvSdhezemS/CZrei6o/RpyeRhQgYIHYMmQtNImyaEgY+gx0TGX2LFISxS53qK0DkjPE7MF8oa/DIJ9aTlCq91AawIV6cdNLEO1nRbWMDnaTquEh/GV1T3BViBzdM4T+bWyCUqnVe2Yh8j9BYbLjxIk0Tp1khqT2o8nlFs9KsUKw5EmLFzhB5c47zvObjtad3mes7Ya3jUa0j6Hi74Whd42GLsEeg7GFz1HcN3cITrkp5lse8IoTvK4zPc19pwiWcB30BfUoj7FTzu6nK/6hgWpZ9AT/jMcdUprOohBvZ3QQ8MXtefYo3Rw5wtBOQWInCEE9xwnYHdgBZN6J+Ic6XE2oVNvpl4tzQM0c0fhqb6X0hyZaSFt2S3fNckSxSSuUwPKwbJOL3poCgeTdfhL0iT+x33dJ9P1pwt6GqWLk+0E/ULK7IWvY+qtTdoGN1cftVC+eAWLlhw5cdSZePzg1vgfhl0UCqZsyAIPo/Qv/MHahH8P2RkZ8MAAAAASUVORK5CYII=',
-      'searchUrl': 'https://zamunda.net/browse.php?search=%search_string_orig%&c19=1&c20=1&c24=1&c25=1&c28=1&c31=1&c35=1&c42=1&c46=1&c7=1&c33=1&incldead=1',
-      'loggedOutRegex': /Cloudflare|Ray ID|cookies enabled|активирани Бисквитки|502: Bad gateway|restricted the access/,
-      'matchRegex': /Съжалявам нищо не е намерено|No Results/,
-      'TV': true},
-  {   'name': 'Zooqle (Fake)',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAAAAABWESUoAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAALfSURBVDjLNdDPb1VVFMXx8w+Zd+869xZq3ogB5tXaQPVVH5o0dqCdFqtoTKiJE2eKDVVImqAGfzRhZhBNiUaRRIyCBrRo6D57r73P/TccFNfsM1mDb/KiNeiuWilh1YMsJoOLubp7UqqJVFcrEaJR6BxEvJBuZprEJNxscCVDKBQjXV3Ui5p4KhZW3bWUaladrFKrFXWNEq6avLjS1A9/fxTFy0DTMHdVYXX1SKU6Qz+eziNPNv4YqFIOd1bmkRfOXlMPJtL17gxHG18V8u6Zx8JaEU1eyHWg3/3z+ylw7JfKV4F+9/7+FGhvl5Lcyh6AnXD5ax542b8EsOOUB/PAKplIewPoH5gwNoH88E2gf1hL2OtAliEZOQMWxEx8B8BPZ4AFqjsvAvhBk3E4AcyU4nIFwN4JYBYlVD4BsFeSk1NgUbxK/QjA/hRYHApdLh09qMkGcPxQjfoOgH82gOP/kowtAI8smcVnAK64mJ0EVvgpgF2a6klgrDVVVZsB4+t6sAnkfbMZMP5G/z4L4GmriWr11gTAGEC/7eE//y9g0T2RpB6cHwPoX/qxiKkePhYw0ZqieEhouff1balqqjJY3LlpXraBpzgkMyvUKi431ifPnL9X728tTdavi+hlYCkixRAuFPPtLo9G+cXvVvPoiTZ/ILqLuefMUnUtF8Tsw4y+n2vaJ9tRh9zk9/VqHq+4JxfK2uqNrdz2bQPkUW6bpukavH2hn3vBmUoor3UZTYcW6Nrcom2aJjdANzcVS0aWeBejLnd932L582fbJnc5dyMcw7IykVrN38tt07a5W7tTf30lt82oafO5Dqc9kliUErz51nRxZfMrWrHyxWvPLy6f+/YW2lPFEz1EizPoQYq4Ueji4b8Bp6snqypiQVczFlY7CkPzgzGWjMmCpKl7DNVJpbs7WQt5Ckseyb2WwiI0CdLoGj6Iq1dd6JelpKqVDGdVJ6OGSARJc2oJd/0PjOCOB72CPu4AAAAASUVORK5CYII=',
-      'searchUrl': 'https://zooqle.io/?keyword=%tt%',
-      'loggedOutRegex': /Cloudflare|Ray ID/,
       'matchRegex': /did not match any/},
   {   'name': 'Ztracker',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAACsklEQVQozwXBS29UZRgA4Pf9buecOXOhEwrFaWKKBLVyCQgYQliIGAEXLl2YmLiRtYkL97rwJ7hwZ1zhwjQkxhgbw50EKpXgUNoUCrQQOk5P51zmO9/t9Xnwx7zhPQ0zbKWoNcsyybj94xd36D2Fie/tFkCoNTLglWZbozFLJAqBnTaNdei0fdqsF/4Ks0fx95/18l0y1hOEOPKeguAYK8k//lpdnedKQrqDKCAgqkQioxfPqNyk5VvBMmh3GQElCQSn+MmL8tgh9eBhWLgOPCIhEDmsrUBtYDwIG/d8/0G4PVd3p9XkHsaZFE+WaOW+kwmuLUPawvtb9M8V/eW3yc4puPo05GM6/mF8+KxMW1FtvODEL/6gogSerqoLn/o3D0D/b0+MtyfYtUvGMizW6ck10191z/u2NxslERPOYKdLZ8+7ygbr8NEiB/I/fVOZcZA70P5HUIMd0EZtKbDBwIkiF82OMc4Lzn675IcvAzmgGCAHqgEIIAGf0dtnmjd+LWwWRFWppOXm52BzXS1cyRFBj3xnV7xtta+IdyFVYjwK2cCv3a5mjgkB4KtCLN5045GPGkLnjiGawqsOl118fb/cd0pd/n5Ubrh3PmjIBgkUtLoUFUWotnRzVxxcmN7Hh48JW/Ld08neA7x0vnc03n84evyvmX4rwu9W27pIPNVL98hYPnuEOl1fjVQ2tP07/NGt6pOvJu78WWSbdn05vP9ZylwdIYm0KQ6eiE+cjqNIeaOcUVM9mTTZ5CwK5HuPqCqjc59PvHpmxMtXNNnhrhYIvCyDEqIscH6uAMSVRf3RF2leWgo4c1LIBkUt4L0LcrKbVGNSSm1v+yjixoALgBimZlR7J9d1CIGYhACQthkbZtZ7rGtea1YbyHMqStIlvPaG9J5TYGXpnAdjaCszwfP/ATkkhPpxifIUAAAAAElFTkSuQmCC',
@@ -4372,7 +4317,7 @@ var chinese_sites = [
   {   'name': 'GPW',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEQAAABJAgMAAAD542j/AAAADFBMVEUAAAAvnMErkbQoh6jzaF/zAAAAAXRSTlMAQObYZgAAAP1JREFUOMuV1D0SgjAQBeAgpnBGyhzBI9DHG6TICgUFjb1HYLyD9/FoTnTdJPsYBykoPpK3m5/BrD+NBxlAaAah5eCVEEUQQvEgQcmZpkJ2KaWOXpV7LQ4aQrEbpNkgbZIAY1A8iNHVI8hYidPB5qGDTQp+/luqB8FSVIujd/As0BFdZZ2SUUsLYk4fWaqGdcuFHHnhWfZcLYtFySvn7bGeRfqxAWQ0TuTGHweRwN1GkZFlkmVEvsazCPGYhYWL9d/JMi29RNJ4S1O1i8WJ/BTPWwbishgtA4sViSCBpdHBptXBuaEL3I9JxOYYFa3uvHSjj6ysP8CtVz+8TuAFMuyeWfAUrHEAAAAASUVORK5CYII=',
       'searchUrl': 'https://greatposterwall.com/torrents.php?groupname=%tt%',
-      'loggedOutRegex': /Cloudflare|Ray ID|remember me|保持登录/,
+      'loggedOutRegex': /Cloudflare|Ray ID|login.php/,
       'matchRegex': /first 0 matches|显示前 0 条匹配/,
       'both': true},
   {   'name': 'Haidan',
@@ -4444,7 +4389,7 @@ var chinese_sites = [
       'matchRegex': /Nothing found!/},
   {   'name': 'HHanClub',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwAQMAAABtzGvEAAAABlBMVEX/Wj3+8vAVLMrsAAAAZElEQVQY053QMQrAIAwF0C8ZHHsEj1qP5lFyBMdCwfSrlbYIHczw3xIS+LA2b/JWKfCwBJACjuBwQBSoRCGJkRbQHzKjExpmM1yY0Afloxu/yrjiKi6inu4VZOboJcBOsn8bvABlfn9fBntNQQAAAABJRU5ErkJggg==',
-      'searchUrl': 'https://hhanclub.top/torrents.php?incldead=0&spstate=0&inclbookmarked=0&search=%tt%&search_area=4&search_mode=0',
+      'searchUrl': 'https://hhanclub.net/torrents.php?incldead=0&spstate=0&inclbookmarked=0&search=%tt%&search_area=4&search_mode=0',
       'loggedOutRegex': /Cloudflare|Ray ID|type="password" name="password"/,
       'matchRegex': /Nothing found|没有种子|沒有種子/,
       'both': true},
@@ -4604,6 +4549,17 @@ var french_sites = [
       'loggedOutRegex': /Cloudflare|Ray ID|Mot de passe oublié/,
       'matchRegex': /Aucune donn&#xE9;e trouv&#xE9;e/,
       'TV': true},
+  {   'name': 'C411',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABlVBMVEUAAAADYyMSbjYXeTsYfD0UcTgNbDFyx01zyE0RbzUWcjhboXRyyExyx0xyyEw2jFZzyU04ildzyE1yyEwZbTQXezxIl2QcfkBzyE0XeTothU4mgUhyx0wWdjpzx0xzyEwWdDlyyEwSbTR1y0x1yU1yx0w3gjjm8Opkp3xIl2VzyE4lhEdxxkw7mEI6j1lkukotjUAlg0gXeztzyE0igUUXeDs4lUFzyE1zyE08lkEyh1IngUklhD0VdzoVeDlSqEUVdjgYdjsXdjpuw0tzyU1TqUVzyE0TdDdzyE1yx0xsv0pAlD8RcTUWcjhNo0Nyx00VbjdyyEwTajQIXzL///9zyE0XfTwZfj6+2sglhEcYfT0WfDq21sKBt5WQwKL8/fyrz7gphkohgkT+/v75/Pru9fHq8+3P49bK4dKx075/tpM0jVUxi1EsiE72+ffd6+K418SbxquUwqUnhkoegUDU5tugya+Gupl5s45pqoFBk19WsUcqjD8ihT/B28qly7OLvZ13sY12sYxwrYZbonRVn29lvEt0DMAUAAAAVHRSTlMAEhHJ92Bg/PFgX/b23Bf21cluOQz39vbf2crJx6+YjIBlNiofCgb+/v79+/n49vb29Ozq5uPczszKycnJxL++oJmYj4J+e3t1aWZeWFZPTUwxHRurikgYAAABgElEQVQ4y+2R11ICMRiFf3SRRUFBsffee++9d02ybBZkXXoHwQrY9bnNgjPc8gB8F+fk4pszmQSKFExvTfXO3tFxOUNfVqbXarWsWKrn8guAnvYGHR4yjE9wHFdVUVGVrbr6Wm6MJTcLlW06PL1g4n/TlIRlt+eJhJ58bn8iaPe6ZZE2QjWP588re3ZHkzT5HkEOe/LBhZA1HHcgFBNJK7RgvhMA9BylA55ovyOgyNYYsobiNiuyibUdYMDGSyZ0CNLgvefD5wgIL2E7WwgmbpgwdQoYm7oB+rZIyO+6CTFBkggTbiWqCo1dbKGhBqCkVXh0eQJfUaf8LeYEQRXWrtgdDAcA16vCHXJGIk7kir5IeWHDAoc8NnZ2n82lf2S/3+Z23j8E88LwPmTfgTcZR1IZRVGCXvSoCNSOXm8Jm4xNngAz2o06jHWpDCEk8eZ7JpQ+e+MiET69dzNd/3+xvb64UqqyZG5m2WxuYrlsbtrUQI4+i0ZToqJRO58WKFIof7rHaYnjRv+xAAAAAElFTkSuQmCC',
+      'searchUrl': 'https://c411.org/torrents?q=%search_string_orig%+%year%&cat=1',
+      'loggedOutRegex': /Cloudflare|Ray ID|forgot-password|Mot de passe oublié/,
+      'matchRegex': /0 torrents|Aucun torrent trouvé/},
+  {   'name': 'C411',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAABlVBMVEUAAAADYyMSbjYXeTsYfD0UcTgNbDFyx01zyE0RbzUWcjhboXRyyExyx0xyyEw2jFZzyU04ildzyE1yyEwZbTQXezxIl2QcfkBzyE0XeTothU4mgUhyx0wWdjpzx0xzyEwWdDlyyEwSbTR1y0x1yU1yx0w3gjjm8Opkp3xIl2VzyE4lhEdxxkw7mEI6j1lkukotjUAlg0gXeztzyE0igUUXeDs4lUFzyE1zyE08lkEyh1IngUklhD0VdzoVeDlSqEUVdjgYdjsXdjpuw0tzyU1TqUVzyE0TdDdzyE1yx0xsv0pAlD8RcTUWcjhNo0Nyx00VbjdyyEwTajQIXzL///9zyE0XfTwZfj6+2sglhEcYfT0WfDq21sKBt5WQwKL8/fyrz7gphkohgkT+/v75/Pru9fHq8+3P49bK4dKx075/tpM0jVUxi1EsiE72+ffd6+K418SbxquUwqUnhkoegUDU5tugya+Gupl5s45pqoFBk19WsUcqjD8ihT/B28qly7OLvZ13sY12sYxwrYZbonRVn29lvEt0DMAUAAAAVHRSTlMAEhHJ92Bg/PFgX/b23Bf21cluOQz39vbf2crJx6+YjIBlNiofCgb+/v79+/n49vb29Ozq5uPczszKycnJxL++oJmYj4J+e3t1aWZeWFZPTUwxHRurikgYAAABgElEQVQ4y+2R11ICMRiFf3SRRUFBsffee++9d02ybBZkXXoHwQrY9bnNgjPc8gB8F+fk4pszmQSKFExvTfXO3tFxOUNfVqbXarWsWKrn8guAnvYGHR4yjE9wHFdVUVGVrbr6Wm6MJTcLlW06PL1g4n/TlIRlt+eJhJ58bn8iaPe6ZZE2QjWP588re3ZHkzT5HkEOe/LBhZA1HHcgFBNJK7RgvhMA9BylA55ovyOgyNYYsobiNiuyibUdYMDGSyZ0CNLgvefD5wgIL2E7WwgmbpgwdQoYm7oB+rZIyO+6CTFBkggTbiWqCo1dbKGhBqCkVXh0eQJfUaf8LeYEQRXWrtgdDAcA16vCHXJGIk7kir5IeWHDAoc8NnZ2n82lf2S/3+Z23j8E88LwPmTfgTcZR1IZRVGCXvSoCNSOXm8Jm4xNngAz2o06jHWpDCEk8eZ7JpQ+e+MiET69dzNd/3+xvb64UqqyZG5m2WxuYrlsbtrUQI4+i0ZToqJRO58WKFIof7rHaYnjRv+xAAAAAElFTkSuQmCC',
+      'searchUrl': 'https://c411.org/torrents?q=%search_string_orig%&cat=1',
+      'loggedOutRegex': /Cloudflare|Ray ID|forgot-password|Mot de passe oublié/,
+      'matchRegex': /0 torrents|Aucun torrent trouvé/,
+      'TV': true},
   {   'name': 'Cpasbien',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8BAMAAADI0sRBAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAIGNIUk0AAHolAACAgwAA+f8AAIDpAAB1MAAA6mAAADqYAAAXb5JfxUYAAAAPUExUReYbI/8AAP///+YbI/8AAFZq/VQAAAADdFJOUwAAAPp2xN4AAAECSURBVDjLpdXtDQIhDAbgah1ANrjoAo3vAl7C/jP54xDpByXm+u/yAMmVttAjDTrLG/2CAfSPq2G0iBk9xDMDxhUD1keGCc0M7wM7hQzsNwMDBwrpHG0GOoeKV2PW2Zqx6Ox+Dzfalothfa/9x9hsPo4Xw6TLoifVbyaCGCYiuuyllFLKnZgCvtW9MRmWg6vjp+K64Boyda4L3nOue871fYYXh///Y9O0bHlS1Y0dVzbl2YVCVDkM1cK+mMZaC0pRNbCrRVXnvg10l7Bx1j3Get6x6VAa5xG5/l5NB85nSzg98sEl+djLZ6po5nwiG/evARu1j4WZfu6paQv0S3TimfsA3CnPz7CoD14AAAAASUVORK5CYII=',
       'searchUrl': 'https://ww1-cpasbien.town/recherche/%search_string_orig%',
@@ -4661,6 +4617,12 @@ var french_sites = [
       'loggedOutRegex': />Entrer</,
       'matchRegex': /Pas de résultat/,
       'both': true},
+  {   'name': 'La-Cale',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA2FBMVEUAAAB4YkRnUDFqUDBaQR/AqXabdzaNbkCGZTFdSCxmSyh7WCSwm3BNOSCOcEBPOiJ5XTYbEQiTfVNROh9xVTBbQiGBbFGIZC59XCx4Y0jFpl84JhLDoVnCr47SvJDMq2FBLRliSikeEwk+KhPfxYq2lFdCMh/SsWXJp12wlm3Wt3UsHxKggk77564SCgZ4WSppTSa6on+uikioh0aJdFnPvJOddzUfEwjz58YbDwcKBQI4JRApGgxGMBfu15vLtHvjzZRpSh/bw4akjVq3kUeHcEebgk6phEAtjmuyAAAAOXRSTlMADBj+/v78Ov6Ccf75Nyj917H94F9ImoNH/fnoqyYR3svJwpCHRyf4w6NvXlz+8Luojol2yLq2dUMcww4CAAACXElEQVQ4y3WR55LiMBCEbck544TBS15yXNhwQnIOvP8bnQx3FJv6h101/dV0j808yDgdFVlW2orB/ChxBCUOQg5GQ+8nf+pgCCPIYTNC4Xeif3IIMbMoMjEmCIUK+8lmlZFJxxhHhGCEzmeEh+tHBAwxacYIUf9MhQhpfdqhj5s54SLK3Ijx7G6CBp19jHco6ybSldiNP8DVugK93o1rIU7oziGiYa2bY4g34KXfvNa7ZrmqNgG3fNa/AcyyIcCYEHI+Z1nT5bqh77/+6znVnvuMQlCkZpxJ6K1cc2Jv2dn8r/nCv/UmaDcOMRdFmOAWveDPW8e/H9pf2q/D1mTdQuZFwOeWzhovWue19/ChfWiOXH2IuVKigCdbkPN7n76160DbcrhIgoSEjhk5Cvv1Z/sWtdUswrTEUJ4xXwSmjOGbmSCoHA5lwIjgC2Acn980GFqC6oSmtVydjMcCots+WJ2OJetA92a6POpU1kTx7lvAYaLo7ZEL7nnuSNblyT64/2xXDBT3MVFWAtH1HioGgSFON6vVM9VqNZ2KRhDMaHhToP3edo9Pi0G3m8Yxz6dxEuf8fLBYHgNqsQywLqp6qfOYr+Itr6VpXqWpHcdFUUpCaQGG3ddSVkp5rHWSbcFvt1rFp3UcVxovCcKehvgFBaokL2o7Tmw+0TQ7sekenlel4kBLtGshu1R1wed8miZJnqcJhRK7KFTBlimwuZRQKLvdwWDxdNViMRjM5/NurZaCQgFREDhuvxENwLLNWfQJDHFzeoeZJHnN4OBM1oD5JuB9OPJ1ruvML/Ko/xfXmVdXXFOGwwAAAABJRU5ErkJggg==',
+      'searchUrl': 'https://la-cale.space/search?cat=video&tmdbId=%tmdbid%',
+      'loggedOutRegex': /Cloudflare|Ray ID|forgot-password|Mot de passe oublié/,
+      'matchRegex': /Cale Vide/,
+      'both': true},
   {   'name': 'Sharewood',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8BAMAAADI0sRBAAAAMFBMVEUAAAAXi6IAoqJcubkAorkAi6IXi4sXc4pd0NBFoqVcudBcoaIwi6IuoqYXoqJcorkX2sIOAAAAAXRSTlMAQObYZgAAAtBJREFUOMvNlM9rE0EUx1+2MdEGcWe624IH6SyxvRVhLkl/4E5Y0/NCcwhY2BbRayzFXgu5SD3V0puC0KMHe6w9KdKbN/EqFgSviv+A772Z7OTSHMUvZMPMJ+/N983bF/i/dG8yvj4ZT72YiButXxP5yVXh9R8Gn8PWFfiRkl2AMz1m/uZYsBFCptAY7tv1DfxM/yxxVaCiAs5XeHntC5X5shhhI0gGbllvS5rwqnE0uGQs5+GEc/UZtzdCi6WwUjBFywczjPVFl2lFORwNCAd3jwhP6+MNWxUzzt6gXLkmPKVX89RV5WSXfb3CuJ0rSpaXmJbVeEa/oQ5oHUf4vdYrMS234yO9zx3QX2WIDg9LjktQ+R+MZnwoUsT3L0q+ADWzqe3Va/QWFdiIdpyPwtNA9PXyB8Lnei3Hm4Rl5C4+KsiZ7es0bgu5DtDS7Y+9nKNhJ/5EZTvrGBBi/MnKq7iHGWKQbJw11BcY0UR+fqDb30Sv1wORH7EzPvxYON5YPtDvX3+ehTy3R9O9IWY+B/SD5wf6LahN/Q6chr9tRYkZAOsU1EP/wp05LGRn1m2pfsvPxWrZDtk0s0/29rZEfx9K4b3IJBFWSZZlKr596vHNXJrHNeX43DNp4hC8aopavOPyU/Pj72M4uBPS07WLrS2O4SSyOcpXCWTkaUXJsTHgU7fFfImlEB5bU4Fo+mCHFTsr7LjJdISdHZCMR9PYLcsSi/ikA1HRKOMouq7QR6XThV2H6wJDvDeDv6zifuCS7yZpTfl7Uw5XHZZioa7Yohu+FJMbPLuZKUweifUafTtVydrWAFSnqG8vhVDN5ivUBV84X0UyoOqUjUihlKGpepqw11qHLkHRjj88SvhUwHgps06GRr0C5cY6ahZcnr8z34wU55Ieys2wV9WOQcC3nyFPPLN/LM2CSuCk0aVrlw9HyiXwvnTBXrYBO8b2MIR/oL8lvI3zMdnr3QAAAABJRU5ErkJggg==',
       'searchUrl': 'https://www.sharewood.tv/filterTorrents?_token=666&search=%search_string_orig%+%year%&categories[]=1',
@@ -4700,6 +4662,19 @@ var french_sites = [
       'matchRegex': /Pas de torrents disponibles/,
       'spaceEncode': ' ',
       'both': true},
+  {   'name': 'Torr9',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAGFBMVEUAAAD////Jycl1dXUjIyPX19dbW1uZmZloaBbIAAAAd0lEQVQoz2OgGyhSZwtSAgF1qICiKLMgGIjCBISgAkJIAqJAHSgCImAazHU2DgQKCBsbGweKGpsABRIFBYECUCBGlACLC9AwFxBQFHVxABsLFXAA0mgOIyyA8AuLMRiYwQXQwkNRUAkCwuECUCCES6BUCa6FXgAAUtUXhxvDbAgAAAAASUVORK5CYII=',
+      'searchUrl': 'https://torr9.xyz/search?q=%search_string_orig%+%year%&category=film',
+      'loggedOutRegex': /head/,
+      'matchRegex': /doesnt work anymore. needs token/,
+      'positiveMatch': true},
+  {   'name': 'Torr9',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAGFBMVEUAAAD////Jycl1dXUjIyPX19dbW1uZmZloaBbIAAAAd0lEQVQoz2OgGyhSZwtSAgF1qICiKLMgGIjCBISgAkJIAqJAHSgCImAazHU2DgQKCBsbGweKGpsABRIFBYECUCBGlACLC9AwFxBQFHVxABsLFXAA0mgOIyyA8AuLMRiYwQXQwkNRUAkCwuECUCCES6BUCa6FXgAAUtUXhxvDbAgAAAAASUVORK5CYII=',
+      'searchUrl': 'https://torr9.xyz/search?q=%search_string_orig%&category=tv',
+      'loggedOutRegex': /head/,
+      'matchRegex': /doesnt work anymore. needs token/,
+      'positiveMatch': true,
+      'TV': true},
   {   'name': 'TOS',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAgMAAADXB5lNAAAADFBMVEUAAADyFXnyWZ7vMofMliBtAAAAAXRSTlMAQObYZgAAAdFJREFUOMudk71KxEAUhcOk2oRg5SOIoGS3WgQrH8K7YyGrj5DSzmF9BvuUElGrgIg/eQiHbacUKxthETSeO7mTKHZe2GHnY3Luz5yJ/h2qqswvcNm2rz/3lY9hn3zxelMOBy543bruFVdYIDoJupMy+Yrb1iUrAY/Rts6ITvBHvlDv+wBHTr5J3TYd5IQjqeskzAMVU4A51L2EsnRsCWE6kVVK1HjgJl7T5aTPWg6XNqxpatKq4ihjVl0zlmah5jcs44Wlg9DFLX53SFLwZnTaumuGnJUBkhVjzhpZarwAap14UOuuB2gBqJcylyTnNE9NpMr7bN6BKekEwDyPJCsqVgaFLuOiAyMAB2Ab14E4gCIUbvXCg5NQOMAxg3kAtYBZABsCdAC5ALQieUUUzUrepeqA5M0UAwUQSt9bKm6uptBcscPNuSvS0v5hkhoMKKcwIB35iWUURqjNJg85JRkyAA95N1l+eoCTjsHY4A59VoBbf5VRP9IFXyUy9UNXztshbTkiC081wTAIZWGY3lJEOkbWRzFdDTDL2HTBlgCHGduyNy4ufhqMCxGuqViHtQfzw4FPZW9+1qq8eiTR9ZIASiQfwxP7+wiHZ/r3If83vgHfvOgPcdehwgAAAABJRU5ErkJggg==',
       'searchUrl': 'https://theoldschool.cc/torrents?imdbId=%tt%',
@@ -4715,17 +4690,6 @@ var french_sites = [
       'matchRegex': /fa-circle text-red/,
       'positiveMatch': true,
       'both': true},
-  {   'name': 'xThor',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAMFBMVEUAAAAFBQUYHR8xMjMTTHRDRUUSOVRaX2J0d3gjYo4xdqZop9KSlZc+jsaMssxthpcVflnHAAAAAXRSTlMAQObYZgAAAm9JREFUOMuFkTFoE1EYx28oXTq9U7vnJZ442vOataaPg4wSHgluvRwHnaW+IEjGvmKhgrFycRVKHhQcXDTqXOhRupdD95bMNS7+v3fJkdrB/xL4//L7vvfeOWVWxhTnVsbf8zwH+fRPf2yOlNIHp+PJTfJ1tCOlbCudXYIs9B+lb3uts8nlwt606wdSqp7OMpBfJfiy6fsSQO9nIGflsJXDKgFSssnViT69nAtR1UcS0VS9s6tsd//HXOAE4tQYc41hundazFpqAARqaI7zi28gWh0UD/CZk9FHn1+MrzOAzh+rhBbUpwZv8lNnJ1rJ1wRWGgSgEDjSmQboj2nFFufc94P29Dg3Pdx9V8lODhBXALBd9o15T0DhcWhJyDj3OEBnOmr3qEdeATQAkoiufvCurZTaWQ9k6+W54zxhLhdhFaCzI9G3ml3ZenbuLG8x5jVFhFk2re3RpmzVL3AoAgNSbNaH5m3gByMLas2UlEIw5hCHN85SBUCkpARWsMAvQQrgkzADQwJuTTQHXZ/SxtuP8N14AR4LEeLySP330KSH1TWe2uXrQkScW6WfYqoFywQg8Jmyl6Z4bu8Dbg5Awgz10kEE8Ibeit1PKu6MrNX3CNQAQsbuPWUMtRcRUzT24YbjJIy5jxiDEidk1V9wXtl2HDpvEU+EVnnOORMAOJaNGwthFQjuwEEac4GuSWHs7gaBZC4gEbOJqcfdqYdAil3oYsV81h1VAMyxk2xi+tuD3QH6Li8n0bns+mpbyZbtVyGUCsXFz6IAJWQLqZUCDhaxMquhs5A4Knsc9QZJigVe2ZdEJJGXiNC5nUSg/n/+AlXbHvvxgWGxAAAAAElFTkSuQmCC',
-      'searchUrl': 'https://xthor.help/browse.php?c118=1&c119=1&c107=1&c1=1&c2=1&c100=1&c4=1&c5=1&c7=1&c3=1&c6=1&c8=1&c122=1&c94=1&c95=1&c12=1&c31=1&c33=1&c9=1&searchin=title&incldead=0&group=0&state=0&accent=0&price=0&gang=0&mqr=0&staff=0&sch=%search_string_orig% %year%',
-      'loggedOutRegex': /Cloudflare|Ray ID|autoriser les cookies|Cliquer sur le bouton marqué/,
-      'matchRegex': 'Aucun résultat'},
-  {   'name': 'xThor',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAMFBMVEUAAAAFBQUYHR8xMjMTTHRDRUUSOVRaX2J0d3gjYo4xdqZop9KSlZc+jsaMssxthpcVflnHAAAAAXRSTlMAQObYZgAAAm9JREFUOMuFkTFoE1EYx28oXTq9U7vnJZ442vOataaPg4wSHgluvRwHnaW+IEjGvmKhgrFycRVKHhQcXDTqXOhRupdD95bMNS7+v3fJkdrB/xL4//L7vvfeOWVWxhTnVsbf8zwH+fRPf2yOlNIHp+PJTfJ1tCOlbCudXYIs9B+lb3uts8nlwt606wdSqp7OMpBfJfiy6fsSQO9nIGflsJXDKgFSssnViT69nAtR1UcS0VS9s6tsd//HXOAE4tQYc41hundazFpqAARqaI7zi28gWh0UD/CZk9FHn1+MrzOAzh+rhBbUpwZv8lNnJ1rJ1wRWGgSgEDjSmQboj2nFFufc94P29Dg3Pdx9V8lODhBXALBd9o15T0DhcWhJyDj3OEBnOmr3qEdeATQAkoiufvCurZTaWQ9k6+W54zxhLhdhFaCzI9G3ml3ZenbuLG8x5jVFhFk2re3RpmzVL3AoAgNSbNaH5m3gByMLas2UlEIw5hCHN85SBUCkpARWsMAvQQrgkzADQwJuTTQHXZ/SxtuP8N14AR4LEeLySP330KSH1TWe2uXrQkScW6WfYqoFywQg8Jmyl6Z4bu8Dbg5Awgz10kEE8Ibeit1PKu6MrNX3CNQAQsbuPWUMtRcRUzT24YbjJIy5jxiDEidk1V9wXtl2HDpvEU+EVnnOORMAOJaNGwthFQjuwEEac4GuSWHs7gaBZC4gEbOJqcfdqYdAil3oYsV81h1VAMyxk2xi+tuD3QH6Li8n0bns+mpbyZbtVyGUCsXFz6IAJWQLqZUCDhaxMquhs5A4Knsc9QZJigVe2ZdEJJGXiNC5nUSg/n/+AlXbHvvxgWGxAAAAAElFTkSuQmCC',
-      'searchUrl': 'https://xthor.help/browse.php?c104=1&c13=1&c15=1&c14=1&c98=1&c17=1&c16=1&c101=1&c32=1&c110=1&c123=1&c109=1&c30=1&searchin=title&incldead=0&group=0&state=0&accent=0&price=0&gang=0&mqr=0&staff=0&sch=%search_string_orig%',
-      'loggedOutRegex': /Cloudflare|Ray ID|autoriser les cookies|Cliquer sur le bouton marqué/,
-      'matchRegex': 'Aucun résultat',
-      'TV': true},
   {   'name': 'YGG',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUAAAADBgZg17Je1tIoTkdMm5B+39+WyLoJ73F8AAAAAXRSTlMAQObYZgAAAPVJREFUOMvtj7FOwzAYhCMGmK9ydjg3sKIaZ3ebPECSeq9AYo5g6OtzietCOtOt32DL9+n/Lylu/BefC37zD7egzvm9u+CQB3x0zkcfhzj4aKOt88Abdq5DgEGpQ4/DqcGjdAEZiTpXB+MVtPvp6M7iaLVnyqysmfe6VPKtBxCM20A7fZrIJTAdhumya4nX9FWkDVg9wQQATcDOjrN4l1Bjhcz2JW3akAwg9+k/mrNQXqHkfK3INbbkLL7So2p6zZi+Q8/nWdyRekiKAEE+zuJBFUZ7FJrJtuRYnHbFSJmm7Rkb5SrPI0s0sDSXuczxD2Nx49r8AJ3bR5C4bo7GAAAAAElFTkSuQmCC',
       'searchUrl': 'https://ww1-yggtorrent.town/engine/search?name=%search_string_orig%&category=2145&sub_category=all&do=search',
@@ -6813,6 +6777,8 @@ async function replaceSearchUrlParams(site, movie_id, movie_title, movie_title_o
 
   if (search_url.match("%tvdbid%")) {
     movie_id = await getTVDbID(movie_id);
+  } else if (search_url.match("%tvmazeid%")) {
+    movie_id = await getTVmazeID(movie_id);
   } else if (search_url.match("%tmdbid%")) {
     movie_id = await getTMDbID(movie_id);
   } else if (search_url.match("%tmdb_orig_title%")) {
@@ -6841,6 +6807,7 @@ async function replaceSearchUrlParams(site, movie_id, movie_title, movie_title_o
   var s = search_url.replace(/%tt%/g, 'tt' + movie_id)
                     .replace(/%nott%/g, movie_id)
                     .replace(/%tvdbid%/g, movie_id)
+                    .replace(/%tvmazeid%/g, movie_id)
                     .replace(/%tmdbid%/g, movie_id)
                     .replace(/%tmdb_orig_title%/g, movie_id)
                     .replace(/%doubanid%/g, movie_id)
@@ -6855,7 +6822,7 @@ async function replaceSearchUrlParams(site, movie_id, movie_title, movie_title_o
 }
 
 //==============================================================================
-//    Convert IMDb ID to TVDb/TMDb/Douban ID
+//    Convert IMDb ID to TVDb/TVmaze/TMDb/Douban ID
 //==============================================================================
 
 function getTVDbID(movie_id) {
@@ -6884,6 +6851,38 @@ function getTVDbID(movie_id) {
         resolve("00000000");
       },
       ontimeout: function() {
+        resolve("00000000");
+      }
+    });
+  });
+}
+
+function getTVmazeID(movie_id) {
+  return new Promise(resolve => {
+    GM.xmlHttpRequest({
+      method: "GET",
+      timeout: 10000,
+      url:    "https://api.tvmaze.com/lookup/shows?imdb=tt" + movie_id,
+      onload: function(response) {
+        if (response.status >= 400) {
+          resolve("00000000");
+        } else {
+          const result = JSON.parse(response.responseText);
+          const tvmaze_id = result.id;
+          resolve(tvmaze_id);
+        }
+      },
+      onerror: function() {
+        GM.notification("Request Error.", "IMDb Scout Mod (getTVmazeID)");
+        console.log("IMDb Scout Mod (getTVmazeID): Request Error.");
+        resolve("00000000");
+      },
+      onabort: function() {
+        console.log("IMDb Scout Mod (getTVmazeID): Request Aborted.");
+        resolve("00000000");
+      },
+      ontimeout: function() {
+        console.log("IMDb Scout Mod (getTVmazeID): Request Timeout.");
         resolve("00000000");
       }
     });
@@ -8709,11 +8708,9 @@ async function activate_CheckURLs(button, completed_icon) {
       deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'https://dognzb.cr';});
       deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'https://hd-only.org';});
       deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'http://voidtools.replacement';});
-      deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'https://teracod.net';});
       deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'http://zmk.pw';});
       deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'stremio://search';});
-      deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'https://ntelogo.org';});
-      deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'https://search.rlsbb.cc';});
+      deduped_hosts = deduped_hosts.filter(function (e) {return e !== 'https://glodls.to';});  // GloTor
 
   const interval = 100;
   const timeout = 45000;
@@ -9629,22 +9626,40 @@ async function check_exists(imdbid) {
 function new_movie_lookup(imdbid, radarr_url, radarr_apikey, exists_icon, second_instance = false) {
   GM.xmlHttpRequest({
     method: "GET",
+    timeout: 15000,
     url: radarr_url + "/api/v3/movie/lookup/imdb?imdbId=" + imdbid,
     headers: {
       "X-Api-Key": radarr_apikey,
       "Accept": "application/json"
     },
     onload: function(response) {
-      let responseJSON = null;
       if (!response.responseJSON) {
         if (!response.responseText) {
-          console.log("IMDb Scout MTH Mod (Radarr): Lookup: No results found.");
-          GM.notification("Lookup: No results found.", "IMDb Scout MTH Mod (Radarr)");
-          return;
+          console.log("IMDb Scout Mod (Radarr lookup): Response status: " + response.status);
+          console.log("IMDb Scout Mod (Radarr lookup): No results found.");
+          GM.notification("No results found.", "IMDb Scout Mod (Radarr lookup)");
+        } else if (response.status >= 400) {
+          console.log("IMDb Scout Mod (Radarr lookup): Response error status: " + response.status);
+          GM.notification("Response error status: " + response.status, "IMDb Scout Mod (Radarr lookup)");
+        } else {
+          const responseJSON = JSON.parse(response.responseText);
+          radarr_add_movie(responseJSON, imdbid, radarr_url, radarr_apikey, exists_icon, second_instance);
         }
-        responseJSON = JSON.parse(response.responseText);
-        radarr_add_movie(responseJSON, imdbid, radarr_url, radarr_apikey, exists_icon, second_instance);
+      } else {
+          console.log("IMDb Scout Mod (Radarr lookup): Response status on failure: " + response.status);
       }
+    },
+    onerror: function() {
+      console.log("IMDb Scout Mod (Radarr lookup): Request Error.");
+      GM.notification("Request Error.", "IMDb Scout Mod (Radarr lookup)");
+    },
+    onabort: function() {
+      console.log("IMDb Scout Mod (Radarr lookup): Request is aborted.");
+      GM.notification("Request is aborted.", "IMDb Scout Mod (Radarr lookup)");
+    },
+    ontimeout: function() {
+      console.log("IMDb Scout Mod (Radarr lookup): Request timed out.");
+      GM.notification("Request timed out!", "IMDb Scout Mod (Radarr lookup)");
     }
   });
 }
