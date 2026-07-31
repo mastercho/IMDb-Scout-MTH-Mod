@@ -1,7 +1,7 @@
 ﻿// ==UserScript==
 //
 // @name         IMDb Scout MTH Mod
-// @version      27.3.0
+// @version      27.3.1
 // @namespace    https://github.com/mastercho/IMDb-Scout-MTH-Mod
 // @description  Auto search for movie/series on torrent, usenet, ddl, subtitles, streaming, predb and other sites. Adds links to IMDb pages from hundreds various sites. Adds movies/series to Radarr/Sonarr. Adds external ratings from Metacritic, Rotten Tomatoes, Letterboxd, Douban, Allocine, MyAnimeList, AniList. Media Server indicators for Plex, Jellyfin, Emby. Dark theme/style for Reference View. Adds/Removes to/from Trakt's watchlist. Removes ads.
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAD/AAAcAAA1AABEAABVAAC3AADnAAD2AACFAAClAABlAAB3AADHAACVAADYAABCnXhrAAAD10lEQVRIx73TV4xMURgH8H/OnRmZWe3T7h2sOWaNXu7oJRg9UccuHgTRBatMtAgSg+gJu9q+kFmihcQoD8qLTkK0CIkoy0YJITsRD0rCKTHFrnkSv5e5c88/53znO+fiPwvsvrN038cPNqrG9pJmHkRVnPcpaTlHJY60cfPSpsrzl1LKihrmLvxhCM2i3OHvDx0d+H7e3F6JBv5iZMiJfhFTfPYDMHrMImpwimWWUdSgDQkbno7fFpUPVgh+pHFbZR4SovSctDCM9Hac9IKd9rO8EevtBCkXgY5IMmgquwypP7qqfcp/Tp4KLONDVsWh3RSBB2rnZfit69ocUdqLn2prrRZYM0Jg4JibamKsqe7gfEh5GOAfeYJjVHIPZvil97rcXkMog30byWRwXYRWoxHbzNFHJJpAarO8NdEBBsdCaP3WMJltTmQd4zlnekTq9Z5dgACwAlrpK4BxdV5mvLuspRgMSHbCIFF0iS8MZ5S8oYBYKY7rByC4dDM9uSIUmPOIwxgQBoYeF93auP4qFyPbIVXziWeGTH1EFM57kJo2hqQju6BwIyRf6RmCjdT4JOdiwNgiH/PPD3qoqlsNaXRd+fKtFfECxlZVNVF9SOsgTZEr2TUjJJbyeNX1IZrKIbyGlBABfpQPv2UDrly13LkJXDVhpQ5MhtGwcyF4HKjlU4E8xwB0AvDjd6AGmevZ87EcQRHgcO52e9uNsYELOrAa/Yh81YlmYLQJ5HWyq0+kzQ/DQKEusg6CRI27ryy8nReRS0wsoetkmRwogHSprliCckfEjXG9yAQc74J0WB99vu6DF3i3pMucsXM6tpBbxd2mVJAwXwGogNRBvGRA4jtHKTXkAIwLGCR/mT4Lh75oneQXXP9sAYfGRDCsnw7pX/jRZkU3M44kjw2l5zRIzb4CbZ8dULdL6wbNPZOpK0B6gN1UR1mdoxAaL/GrWiLPL3SEwW9YMTU/d64BtLahAVyucWhj9Mm8ign9IfQaBtd2/GbvCAEBpG5eMcrj2I0ktpKLeaqXQ3Pst42KGIshpdTmQLAeTgFGJ2wvh+tayMOR0n1RZ8B9z13vnOPBnsBq4E1ffgZpPFZHWVpO2cvhjYpOcbBd5TlhpDu5zq9mHGZcVi0y+VFkcFkDdyKJfTt99wEyHSEzDM90KH0nexpwZHJHKYYhjzlwGe0pP/IKfxociaEb7YDbi6KGJY1R2cR76E6NAtXqY4pPH3plLcl8LD7V+cOLUbUWRFZRPTAbVZO3mxK18Xc1ZaAiS8ARJXpZliXAomR94siiiMx8ZBOkXGTlnH0F/9ov1xPtWwEqP9wAAAAASUVORK5CYII=
@@ -1559,6 +1559,8 @@
 
 27.3.0  - Tweak the tmdb/tvdb & ect conversion check
 
+27.3.1  - Added: UIndex
+
 //==============================================================================
 //    Notes.
 //==============================================================================
@@ -2266,6 +2268,19 @@ var public_sites = [
       'loggedOutRegex': /Ray ID/,
       'matchRegex': /No results/,
       'both': true},
+  {   'name': 'UIndex',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAupJREFUOE9tk1tIVFEUhv+1t+PMWHaxqKyZSSgpDURLtJgyLF+iqAexIMgmzOhCdA8qKIqCHhQquks1D92jooeKwhLHNMgouzw0dtfUXizMSedyzl5xtjlZtB8OrLXX/621zvkP4Z/jqx+XLQxRbpqiiJnd1jURtUqpquFQp8/mt70YKKH+wFeT5iChDqkYypkh/gX3gaCEDVWsxEZ/4aewzlkPXw0cJD23zQjm/E/IzFBsQgobA0zSjodstsz3FyKsASsC44+bEV7zf7FC8YRtPH3MIjjlINpc70VMhSHtdOJcwee1VBpwZQ3ByOeZw7zkSZ6C7ug3uvP5JIj+bDFn3DIsz9iv+ReCe3G/9axehxNVDvlq3EdzUxasW5d1XBcYKor1gVz0GF3xgWzCgSOzniLJloxv4Q5sfjQDDIZI5GPke+h5Qyph0tGCJl1gnYvBfbjXeiYOsN7BkvSdmJ+2WudOvd6Ehq83ICSCVPrA08MmO1dkHESha6ku6Pj5AdsbZkMMWCPFnoqKmfWQJNEWasaOx0UgSb0aAAXnhCFTsTvvZrzrgcYSNHc9iceKFXZMu4zMFK/OnQ/u4ep2f5h8NZ5mZSDdKqj0PsKopPG64OOPVzjQWIwYR3ScQImo8NZhmH20ZSydixi9b8lX6z6hoqSXW5i2HsUTt8a7tofe4X7rOTAMnuv2wT1oMlU2lXL2iCJKHz6Ne4zQKSqrHZtjGAlPWUGMcLhQ6a376xP202IqgkvB/aj+4u/znzAV2ZDb58SA57SKoNxy267c65g8PF/rPnQ1caD9CiJmL1521qI72kn94ws7qvwFLas0oOSqyzl4jLxrRnj2rNQSrJxS8dsTMWysy0d3rPMvk0o71Ya+mvOuLf7SG/+ZLEhyqjicYDrLjsx8JuwySYtuvK/ErY+H9dgkoGQiznR3qA2W2LqPA/pblDWMzdmSeXVVxlDvXGZ2hWLfselxXgtT9IF0yqqqvE9NA8f5BQJQMR981GQnAAAAAElFTkSuQmCC',
+      'searchUrl': 'https://uindex.org/search.php?search=%search_string%+%year%&c=1',
+      'loggedOutRegex': /Cloudflare|Ray ID/,
+      'matchRegex': /details\.php\?id=/,
+      'positiveMatch': true},
+  {   'name': 'UIndex',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAupJREFUOE9tk1tIVFEUhv+1t+PMWHaxqKyZSSgpDURLtJgyLF+iqAexIMgmzOhCdA8qKIqCHhQquks1D92jooeKwhLHNMgouzw0dtfUXizMSedyzl5xtjlZtB8OrLXX/621zvkP4Z/jqx+XLQxRbpqiiJnd1jURtUqpquFQp8/mt70YKKH+wFeT5iChDqkYypkh/gX3gaCEDVWsxEZ/4aewzlkPXw0cJD23zQjm/E/IzFBsQgobA0zSjodstsz3FyKsASsC44+bEV7zf7FC8YRtPH3MIjjlINpc70VMhSHtdOJcwee1VBpwZQ3ByOeZw7zkSZ6C7ug3uvP5JIj+bDFn3DIsz9iv+ReCe3G/9axehxNVDvlq3EdzUxasW5d1XBcYKor1gVz0GF3xgWzCgSOzniLJloxv4Q5sfjQDDIZI5GPke+h5Qyph0tGCJl1gnYvBfbjXeiYOsN7BkvSdmJ+2WudOvd6Ehq83ICSCVPrA08MmO1dkHESha6ku6Pj5AdsbZkMMWCPFnoqKmfWQJNEWasaOx0UgSb0aAAXnhCFTsTvvZrzrgcYSNHc9iceKFXZMu4zMFK/OnQ/u4ep2f5h8NZ5mZSDdKqj0PsKopPG64OOPVzjQWIwYR3ScQImo8NZhmH20ZSydixi9b8lX6z6hoqSXW5i2HsUTt8a7tofe4X7rOTAMnuv2wT1oMlU2lXL2iCJKHz6Ne4zQKSqrHZtjGAlPWUGMcLhQ6a376xP202IqgkvB/aj+4u/znzAV2ZDb58SA57SKoNxy267c65g8PF/rPnQ1caD9CiJmL1521qI72kn94ws7qvwFLas0oOSqyzl4jLxrRnj2rNQSrJxS8dsTMWysy0d3rPMvk0o71Ya+mvOuLf7SG/+ZLEhyqjicYDrLjsx8JuwySYtuvK/ErY+H9dgkoGQiznR3qA2W2LqPA/pblDWMzdmSeXVVxlDvXGZ2hWLfselxXgtT9IF0yqqqvE9NA8f5BQJQMR981GQnAAAAAElFTkSuQmCC',
+      'searchUrl': 'https://uindex.org/search.php?search=%search_string%&c=2',
+      'loggedOutRegex': /Cloudflare|Ray ID/,
+      'matchRegex': /details\.php\?id=/,
+      'positiveMatch': true,
+      'TV': true},
   {   'name': 'W-v3',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAMFBMVEUAAAANR6G2x+Opvd2bs9iAn87F0+h2l8ppjcVPebpXf73Y4fCRrNRfhcGJpdHn7fboqHMQAAAAAXRSTlMAQObYZgAAAfJJREFUOMtiIAwEwQBDmFEQCgQwxBEymOKYMoIoAF0cAdAMwjRMEAPgkcA0adaqhTCzBFcshIjNnCgo2V4aGt4F1SJ1+BRYXDa0oqPO2cRZyaYKLMEooa0OlhA1fl56WE3ZOC3NXFAAIpE3ESSxJOlFe9yRc3HOaTkTwRJSbjqNIInLmyIlV62cKLncbfNFAbBjH6lEgSSaNhVCHBH2qVEQLFFifALEL9rciCZxz8kUyJUKSoE4W/LZ5ouCYO/NOJQzEUge1psIlpA4lDJRUAAkIfUIqETwqrM7WHxFDJABkRAs2tQItMnkLUh8upOSXSNYAuaexzaVIIk72btVJ4IlID4QlHTTA9s91SjNphMmAdiUpBOCstbqEDe1HjGG2yFq7HpRQlsDGvDX3VIWQiUkDptUimvbQiWknm1qhEpIhRiduGrmBRaGuAUqIdinplNn/BAmcWlbICjcwU7RTnZxKYRLfAsUhCYFcf3fyq4X4UYhJGTt/28ChTAsdAthElLe/z9FgTzRsVJQ8rpbMih0wbZLHvsPVAU00tnnaYyRkinIboizivM3g6yQU0tSNspOfguUgJq11NluIliHMTD5AJ0BT6GSN7ogkVEeGhp+U1AQM4lKrloFCnSSUzvejIPQQjgTEsjOmAUA/iIDs5AhCADTkKvh4m7FyQAAAABJRU5ErkJggg==',
       'searchUrl': 'https://warez-v3.org/search.php?keywords=%tt%&sr=topics',
@@ -5320,12 +5335,8 @@ var subs_sites = [
       'searchUrl': 'https://altyazidb.com/onizleme.php?type=imdb&id=%tt%',
       'matchRegex': /TMDB veritabanında bulunamadı|sistemimize kazandırılıyor/,
       'inSecondSearchBar': true,
-      'both': true}, {   'name': 'EasternSpirit (BG)',
-      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACu0lEQVQ4T3VTX0haURw+x+s/1GSRoJlySzNCfRFCzfIl7MVmURItCPLBt3B7GNtg+BBsgyEMhuxhe++pGPQU2Gbig4voz5Y1FIx6CgzaHkyvWtnd75y4kbUOXO7hnt/33e/3/b6D0QMrGo2aM5lMrKOj49HU1NSLQCDwE0r5u+X47ofFxUVmYWHhSb1ej83NzenOzs7Q8vJyyeVyvR0bG/tksVjqtzFNBPF43LC0tBSDomA4HJa0tbXR82KxyANxQyQSJcfHx58PDQ39FkhoAc/zomAw+BgK4yMjI0aPx4MlEgmGRevgHHEcx29vb/NHR0d/nE7nO71e/9nv99fx/Py8KJ1Ov2cYJjIxMSHTarU3wFqthiqVCiLvRqNBiS4uLvjDw8OG2Wz+NjAwEMSRSESWTCazwGqx2WxYpVJREOn9/Pz8nsXgDdrZ2eE7Ozurs7OzLA6FQvKtra0suN1Nfq3T6ZBYLP7vbKBFtL+/j5RKJXK73dzMzMw1we7ubrarq6sb+sTwIJlMhhQKBRI8uLy8RIVCAZ2enqL29nZEfmIymbjp6elrglwul+3p6aEERD55iHyihOyhZ7oH424IWlpauMnJyWsCKMhardYmAqKE+EAkq9VqChQIwGhiLAcjZamJ+Xw+a7fbLdVqlbYgqCiVSlQ6AQhgQqTRaNDx8TE3OjrK4lQqJV5bW/u6t7fnNxgMDIzrpg2igBhHehYUgIH8yclJo7e3N+1wOAJC0pSrq6sRyMMrmLVaKpUSJbhcLlM1BExUAPkVrPLg4OBHCFsMiCtNUd7c3HSsrKzEDw4O3HK5nIGZY4gvam1t5aG9K5Zlf/l8vmd9fX0/YEL0Yt27TCCZqHm6sbHxEkBEDYJY1/v7+794vd43RqPx74OX6dYBXl9fdyYSideQAfnw8PAH8Oo7xP7qbsL+AdtiZbzet1HSAAAAAElFTkSuQmCC',
-      'searchUrl': 'https://www.easternspirit.org/forum/index.php?/search/&q=%search_string%&quick=1&type=downloads_file',
-      'matchRegex': /There were no results for your search/,
-      'inSecondSearchBar': true,
-      'both': true},  {   'name': 'AnimeSub (PL)',
+      'both': true},
+  {   'name': 'AnimeSub (PL)',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAzFBMVEUAAAD/6gDQPz9IUFvXUlLTSEjcXV3haWnNOTnqfn7mdHTx2wHth4fIsQXkzgNkZ2t7NDSxLy8RERKdnZ1ycnJdVlrIREQ6OjpxMDB9Ly/spho/JBX51xQyFBT44xCLaw6jiAq8owf84AXXwATKc3PphGXLX19VUFB6ZU6WTExtb0n0sEOXOjqspDnqlTiaQzOCMjKXLy/diy7dbS5RLS7BVCaCRCT1vyNFIyNqHBxxRhfuwBV1URIkERFVPg96XA6UeAvWtgqhlQmvlQgbghLTAAAAAXRSTlMAQObYZgAAAKFJREFUGNOFxtUWwjAURNE7WElSariUCu7uDv//TyRtF6/seZhD/6Vj42E5Dkrl1RrAuhIVpZQNALFYqaSs0oAAvHpFJmWUEB8DQW0qk3LSHHj4wN6STZp0gHDvwNPqaxpxzntA4B5bMJYjzokxNgGM1yUEzjXGSNf1FhK+1dXJtneAUZAERP1kk2nOAO/mOM4buG5Nktqd5iD5MkVK1eLvv6RTDTXmdDasAAAAAElFTkSuQmCC',
       'searchUrl': 'http://animesub.info/szukaj.php?szukane=%search_string_orig%&pTitle=org',
       'matchRegex': /Nie znaleziono/,
@@ -5355,6 +5366,12 @@ var subs_sites = [
       'matchRegex': /找不到字幕/,
       'inSecondSearchBar': true,
       'TV': true},
+  {   'name': 'EasternSpirit (BG)',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACu0lEQVQ4T3VTX0haURw+x+s/1GSRoJlySzNCfRFCzfIl7MVmURItCPLBt3B7GNtg+BBsgyEMhuxhe++pGPQU2Gbig4voz5Y1FIx6CgzaHkyvWtnd75y4kbUOXO7hnt/33e/3/b6D0QMrGo2aM5lMrKOj49HU1NSLQCDwE0r5u+X47ofFxUVmYWHhSb1ej83NzenOzs7Q8vJyyeVyvR0bG/tksVjqtzFNBPF43LC0tBSDomA4HJa0tbXR82KxyANxQyQSJcfHx58PDQ39FkhoAc/zomAw+BgK4yMjI0aPx4MlEgmGRevgHHEcx29vb/NHR0d/nE7nO71e/9nv99fx/Py8KJ1Ov2cYJjIxMSHTarU3wFqthiqVCiLvRqNBiS4uLvjDw8OG2Wz+NjAwEMSRSESWTCazwGqx2WxYpVJREOn9/Pz8nsXgDdrZ2eE7Ozurs7OzLA6FQvKtra0suN1Nfq3T6ZBYLP7vbKBFtL+/j5RKJXK73dzMzMw1we7ubrarq6sb+sTwIJlMhhQKBRI8uLy8RIVCAZ2enqL29nZEfmIymbjp6elrglwul+3p6aEERD55iHyihOyhZ7oH424IWlpauMnJyWsCKMhardYmAqKE+EAkq9VqChQIwGhiLAcjZamJ+Xw+a7fbLdVqlbYgqCiVSlQ6AQhgQqTRaNDx8TE3OjrK4lQqJV5bW/u6t7fnNxgMDIzrpg2igBhHehYUgIH8yclJo7e3N+1wOAJC0pSrq6sRyMMrmLVaKpUSJbhcLlM1BExUAPkVrPLg4OBHCFsMiCtNUd7c3HSsrKzEDw4O3HK5nIGZY4gvam1t5aG9K5Zlf/l8vmd9fX0/YEL0Yt27TCCZqHm6sbHxEkBEDYJY1/v7+794vd43RqPx74OX6dYBXl9fdyYSideQAfnw8PAH8Oo7xP7qbsL+AdtiZbzet1HSAAAAAElFTkSuQmCC',
+      'searchUrl': 'https://www.easternspirit.org/forum/index.php?/search/&q=%search_string%&quick=1&type=downloads_file',
+      'matchRegex': /There were no results for your search/,
+      'inSecondSearchBar': true,
+      'both': true},
   {   'name': 'GreekSubs (GR)',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAElBMVEX37vAQXKzbLzNMiMPziIaGr9dd04i2AAAAr0lEQVQoz42OWwrDIBBFp4lZgJX+yyQLiEj+B3EBgeL+t9LxbVIKPX4IB+beC7NURnZ2MHKfB6FAJtEpIlTeWSioLH+IM322YrIA2fgWR4AlBNv41SKwsBbhsFKmI7qb2PiIRqGhCmtP3olELosyzGnnPQk9DUITAYkmtokFec8ZCUQRBcWWBFdEtLuJjUNVPqF80UMp4X2vhVg61vr0OPQIESy02mcX5ipWeMgLrw+I6TvbCdZ+CAAAAABJRU5ErkJggg==',
       'searchUrl': 'https://greeksubs.net/search/%tt%',
