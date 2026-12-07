@@ -1,7 +1,7 @@
-﻿// ==UserScript==
+// ==UserScript==
 //
 // @name         IMDb Scout MTH Mod
-// @version      27.5.2
+// @version      27.5.3
 // @namespace    https://github.com/mastercho/IMDb-Scout-MTH-Mod
 // @description  Auto search for movie/series on torrent, usenet, ddl, subtitles, streaming, predb and other sites. Adds links to IMDb pages from hundreds various sites. Adds movies/series to Radarr/Sonarr. Adds external ratings from Metacritic, Rotten Tomatoes, Letterboxd, Douban, Allocine, MyAnimeList, AniList. Media Server indicators for Plex, Jellyfin, Emby. Dark theme/style for Reference View. Adds/Removes to/from Trakt's watchlist. Removes ads.
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEUAAAD/AAAcAAA1AABEAABVAAC3AADnAAD2AACFAAClAABlAAB3AADHAACVAADYAABCnXhrAAAD10lEQVRIx73TV4xMURgH8H/OnRmZWe3T7h2sOWaNXu7oJRg9UccuHgTRBatMtAgSg+gJu9q+kFmihcQoD8qLTkK0CIkoy0YJITsRD0rCKTHFrnkSv5e5c88/53znO+fiPwvsvrN038cPNqrG9pJmHkRVnPcpaTlHJY60cfPSpsrzl1LKihrmLvxhCM2i3OHvDx0d+H7e3F6JBv5iZMiJfhFTfPYDMHrMImpwimWWUdSgDQkbno7fFpUPVgh+pHFbZR4SovSctDCM9Hac9IKd9rO8EevtBCkXgY5IMmgquwypP7qqfcp/Tp4KLONDVsWh3RSBB2rnZfit69ocUdqLn2prrRZYM0Jg4JibamKsqe7gfEh5GOAfeYJjVHIPZvil97rcXkMog30byWRwXYRWoxHbzNFHJJpAarO8NdEBBsdCaP3WMJltTmQd4zlnekTq9Z5dgACwAlrpK4BxdV5mvLuspRgMSHbCIFF0iS8MZ5S8oYBYKY7rByC4dDM9uSIUmPOIwxgQBoYeF93auP4qFyPbIVXziWeGTH1EFM57kJo2hqQju6BwIyRf6RmCjdT4JOdiwNgiH/PPD3qoqlsNaXRd+fKtFfECxlZVNVF9SOsgTZEr2TUjJJbyeNX1IZrKIbyGlBABfpQPv2UDrly13LkJXDVhpQ5MhtGwcyF4HKjlU4E8xwB0AvDjd6AGmevZ87EcQRHgcO52e9uNsYELOrAa/Yh81YlmYLQJ5HWyq0+kzQ/DQKEusg6CRI27ryy8nReRS0wsoetkmRwogHSprliCckfEjXG9yAQc74J0WB99vu6DF3i3pMucsXM6tpBbxd2mVJAwXwGogNRBvGRA4jtHKTXkAIwLGCR/mT4Lh75oneQXXP9sAYfGRDCsnw7pX/jRZkU3M44kjw2l5zRIzb4CbZ8dULdL6wbNPZOpK0B6gN1UR1mdoxAaL/GrWiLPL3SEwW9YMTU/d64BtLahAVyucWhj9Mm8ign9IfQaBtd2/GbvCAEBpG5eMcrj2I0ktpKLeaqXQ3Pst42KGIshpdTmQLAeTgFGJ2wvh+tayMOR0n1RZ8B9z13vnOPBnsBq4E1ffgZpPFZHWVpO2cvhjYpOcbBd5TlhpDu5zq9mHGZcVi0y+VFkcFkDdyKJfTt99wEyHSEzDM90KH0nexpwZHJHKYYhjzlwGe0pP/IKfxociaEb7YDbi6KGJY1R2cR76E6NAtXqY4pPH3plLcl8LD7V+cOLUbUWRFZRPTAbVZO3mxK18Xc1ZaAiS8ARJXpZliXAomR94siiiMx8ZBOkXGTlnH0F/9ov1xPtWwEqP9wAAAAASUVORK5CYII=
@@ -1581,6 +1581,8 @@
           Removed: Dl4AllBiz (dead/parked host).
 
 27.5.2  - Removed: GloTor (dead host).
+
+27.5.3  - Added: AsianWiki (icon sites).
 
 
 //==============================================================================
@@ -6235,6 +6237,10 @@ var icon_sites_main = [
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAHlBMVEUHChEJKDk2g50QT2hbqsVdFy2KMoHeJR9YXhq+ySszh3PJAAACLUlEQVRIx62US24bMQyGRylcpDvR6qY7D4cHqEa6gCldwVfIupsi23TX7LpMbluJUizNIwYChIYEPj6RvwnDgx5umho+yRSIvV/HYj9rOJdQN4AlQacaxho2IMgE/9YBJTz2gM73tae3+T6OKwDkLiW9B5izBOLtAUoSLd4CZXJVuQegzEmUsFsASl9hv49bICmTEuuqsgHyOGsUIQQt0QN1LqC3eRzCCgDJpd6hNErYCoB0ZBcmgKgE6ACTAFPlAwt4zoBuQA3BW6AyagNUcc1ZAwSrVmugjm5ilkBLg6noCqhff7Lg6rAV4K0AcTQxgqx0BcgzZea0KCeAtwvAsAAgm9SDyFkCAbLTAcfQAxIsAbMERGMbISrnHiDQuV4AKCoXAEvuCsiysQNYfgQGkUbDiKPskjsgjlpSiDZRWPDYA1aaOmMBjDMoA2kDkIVivvC9BunJrpqUegCmMhSr0Vnn2F4BBQLg1UaoyQboIct7sxSrxb8e7NgGqA0spMtsAEQ7I075OOQpew47kYZp8oiRENkzcmQiapvMS+bgfaToUyWdSDxHah3AEzP5VBYkG3MCmgSaA9E8ycEKMEID0sucTCcwIdLMxMgNMJGTgPqZYwwuJifo1sG5tkXrJgviNEDdXuR211pJ/YN2/6T+fNHp9eFyGQ6XHeDl/uXuNOP49eFheHz8tSVev/27Ozk1JeDw+7ADPD8/JWB4H/jxOtwecf936EV+ounbZfUf2c2KdMPmw9EAAAAASUVORK5CYII=',
       'searchUrl': 'https://www.arrowfilms.com/elysium.search?search=%search_string%',
       'spaceEncode': ' ',
+      'showByDefault': false},
+  {   'name': 'AsianWiki',
+      'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANDSURBVFhHxZN9TNRlHMCPE3nRRiAlKCgYHnBuqQNFi7hAw0hR8wUIS5QuLAe2suUfSevNOSrHGGPJZKw6dMVcGla+4kshFPIqcLyWL4Dvim3O2rL16bkLzt8dD1v883jb53b7/G7fz3O/3/d04sUDRipVIpUqkUqVSKVKpFIlUqkSqVSJVKpEKlUilYzx8iT67RwWFO7AHFvMlrEWNntZ2DTewms+Fsy+FjL8y0ifWEZKYBkrJmsIsrHbiZUaonyztC3n8BCJpQVsuN3D+psdZPRa2RNzlwofKJ8AX06EXUFQGAKfhMFHEfCeUTDj/7ElYkDbcg7bMK5L49Xfe8i82clL19pIu3yW9dVtlAf9zVf+8HkgFAdDQSjkTYcPIuWhkXjDcFHbc45PMIZjvtLGy7e6WHvdygsivqqvkaUXzpC9s5s9j/5D6ST4bArkT4PtBjF0FL/eRoxfjrZ5P+7u7U1a7WHMA11kXG8n/UoLq/sbWXahjud++5lnuk+z1XyZkslQNBV2PAbbwsXQURwgfcp3ouXmaAruHyC+KI9XBrpZd6OdNVdbSelvYvnFehaf+4VEEY/v+BFTwynyYu84nv+Ho7j9bxr68B7jr43b+O+DIXU5WYNL96KIp15q5vneepacq2VRTzUJnT8Raz1BzNmjJFRU8WnEPfvzf3/wAO8a7w0LarFdnzouzjVuQ8fDYaFk9jVrlq6ZFb0NJJ+v5dlfa1gg4k9ZTzKv5RhRTYd4vO57ln3cyPbB27818k/78OywDmnchumRXFncho4l+78QS9fpWLqVg0uXJOILu6qIaz/J/JZKopsOM7P+B4y1FYRVf8PrSbfsB4jx22QfFuA5i3ci/xgWXxtSiZtO7xoeQif+501i6az2pVvlsnSm9lM80VrJnOYjzLLHDzC9Zh8hVXtJ2dhNavA+p4Fz/DY6xd8Kv8pD7oFO33FBh6kk3750q+1LV+dYuqfF0j3Zdpy5Ij674SAzzhzAULOfUBEPPvE1yXHf4qX3HTY0KaCAXONfbDZcImScadh1F8Sb3g29h4cUN88R8BgrG+ZAr3OXeglSqRKpVIlUqkQqVSKVKpFKlUilSqRSJVKpEqlUhI5/Afh8rmDo8qlNAAAAAElFTkSuQmCC',
+      'searchUrl': 'https://asianwiki.com/index.php?search=%search_string_orig%&title=Special%3ASearch&fulltext=1',
       'showByDefault': false},
   {   'name': 'AZnude',
       'icon': 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAGFBMVEUAAAACAgL8/PzpnwQ5LBLLy8twWSmLi4o/tfsaAAAAAXRSTlMAQObYZgAAANBJREFUKM9tkU0KgzAQhSP0AA0ddf/w5wCWrqu2B1CQriPFvdLi9ZuZaCFp3ybkI9/LhKg/qfU3xHujtUcO2stVRT44coPv6CACaF013TgbiAHTVpwNjEDngQXIWKkuG+hzFHZJqrMDCTLkdm0r40CMboGdhysENDAjZjEcGMGH2GAgnTpFJoYAQmF7S2JDQApOTmwIiCExbAhoMAxDj/m5A5nhjo7ca+USLspO9nG1BYRSxi+THQwvdt8PmqaJlSCqDoHx9/T7LyowlIqCA2E+XmE3zPkE0S8AAAAASUVORK5CYII=',
